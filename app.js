@@ -481,12 +481,11 @@ const dom = {
     btnMobileMenu: document.getElementById("btn-mobile-menu"),
     mobileMenu: document.getElementById("mobile-menu"),
 
-    heroPreviewCard: document.getElementById("hero-preview-card"),
-    heroPreviewImg: document.getElementById("hero-preview-img"),
-    heroPreviewFallback: document.getElementById("hero-preview-fallback"),
-    heroPreviewTitle: document.getElementById("hero-preview-title"),
-    heroPreviewCat: document.getElementById("hero-preview-cat"),
-    btnHeroSim: document.getElementById("btn-hero-sim"),
+    heroHeadline: document.getElementById("hero-headline"),
+    heroWall: document.getElementById("hero-wall"),
+    btnHeroDiscord: document.getElementById("btn-hero-discord"),
+    heroDiscordHandle: document.getElementById("hero-discord-handle"),
+    heroDiscordTooltip: document.getElementById("hero-discord-tooltip"),
 
     filtersContainer: document.getElementById("filters-container"),
     galleryContainer: document.getElementById("gallery-container"),
@@ -614,6 +613,25 @@ const updateTranslations = () => {
         dom.ytSimTitleInput.placeholder = t.ytTestTitlePlaceholder;
     }
 
+    if (dom.heroHeadline) {
+        if (currentLang === "en") {
+            dom.heroHeadline.innerHTML = `
+                <span class="hero-word" style="--k:0">Thumbnails</span>
+                <span class="hero-word" style="--k:1">that</span>
+                <span class="hero-word text-accent" style="--k:2">earn</span>
+                <span class="hero-word text-accent" style="--k:3">clicks.</span>
+            `;
+        } else {
+            dom.heroHeadline.innerHTML = `
+                <span class="hero-word" style="--k:0">Thumbnails</span>
+                <span class="hero-word" style="--k:1">que</span>
+                <span class="hero-word text-accent" style="--k:2">geram</span>
+                <span class="hero-word text-accent" style="--k:3">cliques.</span>
+            `;
+        }
+    }
+
+    renderHeroWall();
     renderFilters();
     renderGallery();
     renderBestResults();
@@ -769,19 +787,59 @@ const renderFaq = () => {
     lucide.createIcons();
 };
 
-const renderHeroPreview = () => {
-    const featured = thumbnails.find((t) => t.featured) || thumbnails[0];
-    if (!featured) {
-        dom.heroPreviewImg.classList.add("hidden");
-        dom.heroPreviewFallback.classList.remove("hidden");
-        return;
-    }
-    dom.heroPreviewImg.src = featured.image;
-    dom.heroPreviewImg.alt = featured.title || "Thumbnail em destaque";
-    dom.heroPreviewImg.classList.remove("hidden");
-    dom.heroPreviewFallback.classList.add("hidden");
-    dom.heroPreviewTitle.textContent = featured.title || "Thumbnail em destaque";
-    dom.heroPreviewCat.textContent = featured.category || "PEU Studio";
+const getHeroWallPool = () => {
+    const sorted = getSortedThumbnails().map((item) => ({
+        id: item.id,
+        title: item.title || "Thumbnail",
+        category: item.category || "PEU",
+        metric: item.metric || "",
+        videoUrl: item.videoUrl || "",
+        image: item.image
+    }));
+    const ytItems = PORTFOLIO_CONFIG.bestResults.map((item) => ({
+        id: `yt-${item.id}`,
+        title: item.title,
+        category: item.channel,
+        metric: item.metric || "",
+        videoUrl: item.url,
+        image: getYoutubeThumbUrl(item.id),
+        fallback: getYoutubeThumbFallback(item.id)
+    }));
+    return [...sorted, ...ytItems];
+};
+
+const renderHeroWall = () => {
+    if (!dom.heroWall) return;
+    const pool = getHeroWallPool();
+    const offsets = [-3, -2, -1, 0, 1, 2, 3];
+    const scales = [0.76, 0.84, 0.92, 1.0, 0.92, 0.84, 0.76];
+    const lifts = [54, 24, 6, 0, 6, 24, 54];
+
+    const rowsHtml = [0, 1, 2]
+        .map((r) => {
+            const framesHtml = offsets
+                .map((o, idx) => {
+                    const poolIdx = pool.length > 0 ? (r * 7 + idx) % pool.length : -1;
+                    const item = poolIdx >= 0 ? pool[poolIdx] : null;
+                    const style = `--o:${o};--s:${scales[idx]};--y:${lifts[idx]}px;--r:${r}`;
+                    if (!item) {
+                        return `<div class="hero-wall-frame" style="${style}"></div>`;
+                    }
+                    const onErr = item.fallback
+                        ? `onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${item.fallback}';}"`
+                        : "";
+                    return `
+                        <button type="button" class="hero-wall-frame" style="${style}" data-wall-idx="${poolIdx}" aria-label="${escapeHtml(item.title)}" title="${escapeHtml(item.title)}">
+                            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="eager" decoding="async" ${onErr}>
+                        </button>
+                    `;
+                })
+                .join("");
+            return `<div class="hero-wall-row">${framesHtml}</div>`;
+        })
+        .join("");
+
+    dom.heroWall.innerHTML = rowsHtml;
 };
 
 const renderFilters = () => {
@@ -893,7 +951,7 @@ const renderGallery = () => {
         .join("");
 
     lucide.createIcons();
-    renderHeroPreview();
+    renderHeroWall();
 };
 
 // ============================================================================
@@ -923,11 +981,11 @@ const closeLightbox = () => {
 
 const updateLightboxTabs = () => {
     const isView = lbActiveTab === "view";
-    dom.lbTabView.className = `px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
-        isView ? "bg-red-600 text-white" : "surface-subtle text-secondary hover:text-primary"
+    dom.lbTabView.className = `px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors ${
+        isView ? "bg-[#2d5bff] text-white" : "surface-subtle text-secondary hover:text-primary"
     }`;
-    dom.lbTabYt.className = `px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors flex items-center gap-1.5 ${
-        !isView ? "bg-red-600 text-white" : "surface-subtle text-secondary hover:text-primary"
+    dom.lbTabYt.className = `px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors flex items-center gap-1.5 ${
+        !isView ? "bg-[#2d5bff] text-white" : "surface-subtle text-secondary hover:text-primary"
     }`;
 
     dom.lbPanelView.classList.toggle("hidden", !isView);
@@ -992,7 +1050,7 @@ const renderYoutubeSimulator = (thumb) => {
 
     const userCardHtml = `
         <div class="flex flex-col gap-2.5">
-            <div class="relative aspect-video rounded-xl overflow-hidden bg-black ring-2 ring-red-600">
+            <div class="relative aspect-video rounded-xl overflow-hidden bg-black ring-2 ring-[#2d5bff]">
                 <img src="${escapeHtml(thumb.image)}" alt="${escapeHtml(customTitle)}" class="w-full h-full object-cover">
                 <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/85 text-white font-mono-meta text-[11px] font-medium">14:28</span>
             </div>
@@ -1071,8 +1129,8 @@ const renderLightboxContent = () => {
 // ADMIN PANEL
 // ============================================================================
 const switchAdminTab = (tab) => {
-    const activeCls = "py-2.5 text-xs font-medium rounded-lg cursor-pointer transition-colors surface-card text-primary";
-    const idleCls = "py-2.5 text-xs font-medium rounded-lg cursor-pointer transition-colors text-muted hover:text-primary";
+    const activeCls = "py-2 text-xs font-medium rounded-full cursor-pointer transition-colors surface-card text-primary";
+    const idleCls = "py-2 text-xs font-medium rounded-full cursor-pointer transition-colors text-muted hover:text-primary";
 
     dom.tabUpload.className = tab === "upload" ? activeCls : idleCls;
     dom.tabFilters.className = tab === "filters" ? activeCls : idleCls;
@@ -1484,15 +1542,31 @@ const setupEventListeners = () => {
         });
     });
 
-    // Hero preview -> open lightbox / simulator
-    dom.heroPreviewCard?.addEventListener("click", () => {
-        const featured = thumbnails.find((t) => t.featured) || thumbnails[0];
-        if (featured) openLightbox(featured.id, "yt", true);
+    // Hero wall click -> open thumbnail in Lightbox
+    dom.heroWall?.addEventListener("click", (e) => {
+        const frame = e.target.closest("[data-wall-idx]");
+        if (!frame) return;
+        const pool = getHeroWallPool();
+        const idx = Number(frame.dataset.wallIdx);
+        if (pool.length === 0 || Number.isNaN(idx)) return;
+        lbFilteredList = pool;
+        lbIndex = idx;
+        lbActiveTab = "view";
+        dom.lbModal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+        renderLightboxContent();
     });
-    dom.btnHeroSim?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const featured = thumbnails.find((t) => t.featured) || thumbnails[0];
-        if (featured) openLightbox(featured.id, "yt", true);
+
+    // Hero Discord copy button
+    dom.btnHeroDiscord?.addEventListener("click", () => {
+        navigator.clipboard?.writeText(PORTFOLIO_CONFIG.discord).then(() => {
+            dom.heroDiscordTooltip.classList.remove("opacity-0");
+            dom.heroDiscordTooltip.classList.add("opacity-100");
+            setTimeout(() => {
+                dom.heroDiscordTooltip.classList.remove("opacity-100");
+                dom.heroDiscordTooltip.classList.add("opacity-0");
+            }, 1800);
+        });
     });
 
     // Gallery clicks
@@ -1867,6 +1941,7 @@ const setupEventListeners = () => {
 document.addEventListener("DOMContentLoaded", () => {
     dom.currentYear.textContent = String(new Date().getFullYear());
     if (dom.discordHandle) dom.discordHandle.textContent = PORTFOLIO_CONFIG.discord;
+    if (dom.heroDiscordHandle) dom.heroDiscordHandle.textContent = `@${PORTFOLIO_CONFIG.discord}`;
     updateThemeIcon();
 
     const browserLang = navigator.language || navigator.userLanguage || "pt";

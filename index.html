@@ -1,29 +1,24 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PEU — Designer de Thumbnails para YouTube</title>
-    <meta name="description"
-        content="Portfólio de PEU, designer especializado em thumbnails de alta conversão para YouTube com Photoshop, Illustrator e Blender 3D.">
-    <meta name="theme-color" content="#0b0b0d">
+    <meta name="description" content="Portfólio de PEU, designer especializado em thumbnails de alta conversão para YouTube com Photoshop, Illustrator e Blender 3D.">
+    <meta name="theme-color" content="#f4f3ef">
 
     <!-- Open Graph / Discord / WhatsApp Preview -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="PEU — Designer de Thumbnails para YouTube">
-    <meta property="og:description"
-        content="Thumbnails feitas para aumentar o CTR do seu canal. Composição em Photoshop, Illustrator e Blender 3D.">
+    <meta property="og:description" content="Thumbnails feitas para gerar cliques. Composição em Photoshop, Illustrator e Blender 3D.">
     <meta property="og:image" content="profile_avatar.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="PEU — Designer de Thumbnails para YouTube">
-    <meta name="twitter:description"
-        content="Thumbnails feitas para aumentar o CTR do seu canal. Composição em Photoshop, Illustrator e Blender 3D.">
+    <meta name="twitter:description" content="Thumbnails feitas para gerar cliques. Composição em Photoshop, Illustrator e Blender 3D.">
     <meta name="twitter:image" content="profile_avatar.png">
 
     <!-- Favicon SVG -->
-    <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ccircle cx='10' cy='16' r='3.5' fill='%23dc2626'/%3E%3Ctext x='16' y='21' font-family='system-ui,sans-serif' font-size='15' font-weight='700' fill='%23ffffff'%3EP%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f1f23'/%3E%3Ccircle cx='10' cy='16' r='3.5' fill='%232d5bff'/%3E%3Ctext x='16' y='21' font-family='system-ui,sans-serif' font-size='15' font-weight='700' fill='%23ffffff'%3EP%3C/text%3E%3C/svg%3E">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -34,19 +29,15 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- Fonts -->
+    <!-- Fonts: Archivo (anasvisualz signature display & UI) + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <!-- Theme Init (avoid flash) -->
+    <!-- Theme Init (Light luminous default, dark only when explicitly chosen) -->
     <script>
         (function () {
-            const saved = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (saved === 'dark' || (!saved && prefersDark)) {
+            if (localStorage.getItem('theme') === 'dark') {
                 document.documentElement.classList.add('dark');
             }
         })();
@@ -54,8 +45,10 @@
 
     <link rel="stylesheet" href="styles.css">
 </head>
+<body class="selection:bg-[#2d5bff]/20 selection:text-[#2d5bff]">
+    <!-- SIGNATURE TOP ATMOSPHERIC GLOW -->
+    <div class="top-glow" aria-hidden="true"></div>
 
-<body class="selection:bg-red-600/20 selection:text-red-600">
     <!-- SCROLL PROGRESS -->
     <div id="scroll-progress" aria-hidden="true"></div>
 
@@ -63,7 +56,7 @@
     <header id="main-header" class="sticky top-0 z-40 w-full">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
             <a href="#top" class="flex items-center gap-2 font-head text-lg font-semibold tracking-tight text-primary">
-                <span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-accent-dot inline-block"></span>
                 <span>PEU</span>
                 <span class="hidden sm:inline-block font-mono-meta text-xs text-muted font-normal ml-1">16:9</span>
             </a>
@@ -83,161 +76,88 @@
                 <button id="btn-theme" type="button" class="icon-btn" aria-label="Alternar tema" title="Alternar tema">
                     <i id="icon-theme" data-lucide="moon" class="w-4 h-4"></i>
                 </button>
-                <button id="btn-lang" type="button"
-                    class="h-9 px-3 rounded-lg surface-card flex items-center gap-1.5 text-xs font-medium text-secondary hover:text-primary transition-colors cursor-pointer"
-                    aria-label="Alternar idioma">
+                <button id="btn-lang" type="button" class="h-9 px-3 rounded-full surface-card flex items-center gap-1.5 text-xs font-medium text-secondary hover:text-primary transition-colors cursor-pointer" aria-label="Alternar idioma">
                     <i data-lucide="globe" class="w-4 h-4"></i>
                     <span id="lang-display">PT</span>
                 </button>
-                <button id="btn-admin-toggle" type="button" class="icon-btn" aria-label="Painel administrativo"
-                    title="Painel administrativo">
+                <button id="btn-admin-toggle" type="button" class="icon-btn" aria-label="Painel administrativo" title="Painel administrativo">
                     <i id="icon-lock" data-lucide="lock" class="w-4 h-4"></i>
                 </button>
-                <button id="btn-mobile-menu" type="button" class="icon-btn md:hidden" aria-label="Abrir menu"
-                    aria-expanded="false" aria-controls="mobile-menu">
+                <button id="btn-mobile-menu" type="button" class="icon-btn md:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
                     <i id="icon-mobile-menu" data-lucide="menu" class="w-4 h-4"></i>
                 </button>
             </div>
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="hidden md:hidden border-t border-hairline px-6 py-4 surface-card">
+        <div id="mobile-menu" class="hidden md:hidden border-t border-hairline px-6 py-4 surface-modal">
             <nav class="flex flex-col gap-1" aria-label="Navegação mobile">
-                <a href="#gallery"
-                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5"
-                    data-i18n="navWork">Trabalhos</a>
-                <a href="#results"
-                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5"
-                    data-i18n="navResults">Resultados</a>
-                <a href="#process"
-                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5"
-                    data-i18n="navProcess">Processo</a>
-                <a href="#testimonials"
-                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5"
-                    data-i18n="navTestimonials">Avaliações</a>
-                <a href="#faq"
-                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5"
-                    data-i18n="navFaq">FAQ</a>
-                <a href="#about"
-                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5"
-                    data-i18n="navAbout">Contato</a>
+                <a href="#gallery" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5" data-i18n="navWork">Trabalhos</a>
+                <a href="#results" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5" data-i18n="navResults">Resultados</a>
+                <a href="#process" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5" data-i18n="navProcess">Processo</a>
+                <a href="#testimonials" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5" data-i18n="navTestimonials">Avaliações</a>
+                <a href="#faq" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5" data-i18n="navFaq">FAQ</a>
+                <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5" data-i18n="navAbout">Contato</a>
             </nav>
         </div>
     </header>
 
-    <!-- HERO SECTION -->
-    <main id="top" class="max-w-6xl mx-auto px-6 pt-14 pb-20 md:pt-20 md:pb-28">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center animate-enter">
-            <!-- Left Column: Editorial Copy -->
-            <div class="lg:col-span-6 flex flex-col items-start text-left">
-                <div
-                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg surface-card text-xs font-medium text-secondary mb-6">
-                    <span class="w-2 h-2 rounded-full bg-red-600"></span>
-                    <span data-i18n="freelance">Disponível para novos projetos</span>
-                </div>
-
-                <h1 data-i18n="heroTitle"
-                    class="font-head text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold tracking-tight leading-[1.08] text-primary mb-5">
-                    Thumbnails desenhadas para gerar cliques
-                </h1>
-
-                <p data-i18n="heroSub" class="text-base sm:text-lg text-secondary leading-relaxed max-w-xl mb-8">
-                    Composição em Photoshop, vetores no Illustrator e cenários no Blender 3D pensados para destacar seus
-                    vídeos no feed do YouTube e elevar o CTR.
-                </p>
-
-                <div class="flex flex-wrap items-center gap-3 mb-10">
-                    <a href="#gallery" class="btn-primary">
-                        <span data-i18n="viewWork">Ver trabalhos</span>
-                        <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
-                    </a>
-                    <a href="#about" class="btn-secondary">
-                        <span data-i18n="contactBtn">Solicitar orçamento</span>
-                    </a>
-                </div>
-
-                <!-- Quiet Inline Metrics -->
-                <div class="w-full pt-6 border-t border-hairline grid grid-cols-3 gap-4 sm:gap-6">
-                    <div>
-                        <div class="font-head text-2xl sm:text-3xl font-semibold text-primary tabular-nums"
-                            id="stat-thumbs">50+</div>
-                        <div class="text-xs text-muted mt-1" data-i18n="stat1">Thumbnails entregues</div>
-                    </div>
-                    <div>
-                        <div class="font-head text-2xl sm:text-3xl font-semibold text-primary tabular-nums"
-                            id="stat-clients">20+</div>
-                        <div class="text-xs text-muted mt-1" data-i18n="stat2">Canais atendidos</div>
-                    </div>
-                    <div>
-                        <div class="font-head text-2xl sm:text-3xl font-semibold text-primary tabular-nums"
-                            id="stat-years">3+</div>
-                        <div class="text-xs text-muted mt-1" data-i18n="stat3">Anos de experiência</div>
-                    </div>
-                </div>
+    <!-- HERO SECTION (ANASVISUALZ-INSPIRED CENTERED DISPLAY + ARCHED THUMBNAIL WALL) -->
+    <main id="top" class="pt-14 sm:pt-20 pb-10">
+        <div class="max-w-4xl mx-auto px-6 flex flex-col items-center text-center">
+            <!-- Quiet Status Pill -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full surface-card text-xs font-medium text-secondary mb-6">
+                <span class="w-2 h-2 rounded-full bg-accent-dot"></span>
+                <span data-i18n="freelance">Disponível para novos projetos</span>
             </div>
 
-            <!-- Right Column: Interactive YouTube Frame Preview -->
-            <div class="lg:col-span-6">
-                <div class="frame-marks surface-card rounded-2xl p-4 sm:p-5">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="flex items-center gap-2 text-xs text-muted font-mono-meta">
-                            <span>1280×720</span>
-                            <span>·</span>
-                            <span data-i18n="heroPreviewLabel">Prévia no feed</span>
-                        </div>
-                        <button id="btn-hero-sim" type="button"
-                            class="text-xs font-medium text-accent hover:underline flex items-center gap-1 cursor-pointer">
-                            <span data-i18n="openYtSim">Simular no YouTube</span>
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
+            <!-- Editorial Display Headline -->
+            <h1 id="hero-headline" class="hero-display text-primary mb-5">
+                <span class="hero-word" style="--k:0">Thumbnails</span>
+                <span class="hero-word" style="--k:1">que</span>
+                <span class="hero-word text-accent" style="--k:2">geram</span>
+                <span class="hero-word text-accent" style="--k:3">cliques.</span>
+            </h1>
 
-                    <!-- YouTube Video Card Mockup -->
-                    <div id="hero-preview-card" class="group cursor-pointer">
-                        <div
-                            class="relative aspect-video rounded-xl overflow-hidden bg-zinc-900 border border-hairline">
-                            <img id="hero-preview-img" src="" alt="Thumbnail em destaque"
-                                class="w-full h-full object-cover hidden">
-                            <!-- Default clean studio fallback if gallery still loading or empty -->
-                            <div id="hero-preview-fallback"
-                                class="w-full h-full flex flex-col justify-between p-5 bg-zinc-950 text-white">
-                                <div class="flex items-center justify-between">
-                                    <span
-                                        class="font-mono-meta text-[11px] px-2 py-0.5 rounded bg-white/10 text-zinc-200">16:9
-                                        · HD</span>
-                                    <span
-                                        class="font-mono-meta text-[11px] px-2 py-0.5 rounded bg-red-600 text-white">CTR
-                                        +11.4%</span>
-                                </div>
-                                <div>
-                                    <div
-                                        class="font-head text-2xl sm:text-3xl font-semibold tracking-tight leading-tight max-w-xs">
-                                        Composição de alto contraste
-                                    </div>
-                                    <div class="text-xs text-zinc-400 mt-2 font-mono-meta">Photoshop · Illustrator ·
-                                        Blender 3D</div>
-                                </div>
-                            </div>
-                            <span
-                                class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/85 text-white font-mono-meta text-[11px] font-medium">14:28</span>
-                        </div>
+            <p data-i18n="heroSub" class="text-base sm:text-lg text-secondary leading-relaxed max-w-xl mb-8">
+                Composição em Photoshop, vetores no Illustrator e cenários no Blender 3D pensados para destacar seus vídeos no feed do YouTube e elevar o CTR.
+            </p>
 
-                        <div class="flex items-start gap-3 mt-3.5">
-                            <img src="profile_avatar.png" alt="PEU"
-                                class="w-9 h-9 rounded-full object-cover border border-hairline shrink-0">
-                            <div class="min-w-0 flex-1">
-                                <div id="hero-preview-title"
-                                    class="text-sm font-semibold text-primary leading-snug line-clamp-2">
-                                    Destaque mais recente do portfólio
-                                </div>
-                                <div class="text-xs text-muted mt-1 flex items-center gap-1.5 font-mono-meta">
-                                    <span id="hero-preview-cat">PEU Studio</span>
-                                    <span>·</span>
-                                    <span data-i18n="heroPreviewMeta">Clique para testar no feed</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <!-- Signature Pill Actions -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="#gallery" class="btn-primary h-[46px] px-7">
+                    <span data-i18n="viewWork">Ver trabalhos</span>
+                    <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                </a>
+                <button id="btn-hero-discord" type="button" class="pill-btn relative">
+                    <svg class="w-4 h-4 fill-current text-accent" viewBox="0 0 127.14 96.36" aria-hidden="true">
+                        <path d="M107.7,8.07A105.15,105.15,0,0,0,77.26,0a77.19,77.19,0,0,0-3.3,6.83A96.67,96.67,0,0,0,52.88,6.83,77.19,77.19,0,0,0,49.58,0,105.15,105.15,0,0,0,19.14,8.07C3,32.22-1.42,55.77,1,79a105.77,105.77,0,0,0,32,16.15,77.7,77.7,0,0,0,6.77-11,68.56,68.56,0,0,1-10.74-5.12c.91-.66,1.8-1.34,2.65-2a75.58,75.58,0,0,0,64,0c.85.71,1.74,1.39,2.65,2a68.56,68.56,0,0,1-10.74,5.12,77.7,77.7,0,0,0,6.77,11,105.77,105.77,0,0,0,32-16.15C129.35,55.77,124.62,32.22,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53S36.18,40.36,42.45,40.36,53.83,46,53.83,53,48.72,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.24,60,73.24,53S78.41,40.36,84.69,40.36,96.07,46,96.07,53,91,65.69,84.69,65.69Z"/>
+                    </svg>
+                    <span id="hero-discord-handle">@peuzadaxx</span>
+                    <span id="hero-discord-tooltip" class="absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-zinc-900 text-white text-xs opacity-0 pointer-events-none transition-opacity whitespace-nowrap" data-i18n="copied">Copiado</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ARCHED 3-ROW THUMBNAIL WALL (Populated live with real thumbnails) -->
+        <div id="hero-wall" class="hero-wall mt-4" aria-label="Mural de thumbnails em destaque">
+            <!-- Injected via JS -->
+        </div>
+
+        <!-- Quiet Inline Metrics -->
+        <div class="max-w-3xl mx-auto px-6 mt-4">
+            <div class="surface-card rounded-2xl px-6 py-5 grid grid-cols-3 gap-4 text-center">
+                <div>
+                    <div class="font-head text-2xl sm:text-3xl font-semibold text-primary tabular-nums">50+</div>
+                    <div class="text-xs text-muted mt-0.5" data-i18n="stat1">Thumbnails entregues</div>
+                </div>
+                <div class="border-x border-hairline">
+                    <div class="font-head text-2xl sm:text-3xl font-semibold text-primary tabular-nums">20+</div>
+                    <div class="text-xs text-muted mt-0.5" data-i18n="stat2">Canais atendidos</div>
+                </div>
+                <div>
+                    <div class="font-head text-2xl sm:text-3xl font-semibold text-primary tabular-nums">3+</div>
+                    <div class="text-xs text-muted mt-0.5" data-i18n="stat3">Anos de experiência</div>
                 </div>
             </div>
         </div>
@@ -247,8 +167,7 @@
     <section id="gallery" class="max-w-6xl mx-auto px-6 py-16 md:py-24 border-t border-hairline">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div>
-                <h2 data-i18n="galleryTitle"
-                    class="font-head text-2xl sm:text-3xl font-semibold tracking-tight text-primary">
+                <h2 data-i18n="galleryTitle" class="font-head text-2xl sm:text-3xl font-semibold tracking-tight text-primary">
                     Trabalhos selecionados
                 </h2>
                 <p data-i18n="gallerySub" class="text-sm text-secondary mt-1.5">
@@ -270,7 +189,7 @@
 
         <!-- See More -->
         <div id="see-more-container" class="hidden mt-10 flex justify-center">
-            <button id="btn-see-more" type="button" class="btn-secondary">
+            <button id="btn-see-more" type="button" class="pill-btn">
                 <span data-i18n="seeMore">Ver todas as thumbnails</span>
                 <i data-lucide="chevron-down" class="w-4 h-4"></i>
             </button>
@@ -278,13 +197,12 @@
 
         <!-- Loading State -->
         <div id="gallery-loading" class="flex flex-col items-center justify-center py-24 text-muted">
-            <div class="mb-3 h-8 w-8 rounded-full border-2 border-red-600 border-t-transparent animate-spin"></div>
+            <div class="mb-3 h-8 w-8 rounded-full border-2 border-[#2d5bff] border-t-transparent animate-spin"></div>
             <p data-i18n="loadingGallery" class="text-sm">Carregando thumbnails...</p>
         </div>
 
         <!-- Empty State -->
-        <div id="empty-gallery"
-            class="hidden flex-col items-center justify-center py-20 text-muted border border-dashed border-hairline rounded-2xl surface-card">
+        <div id="empty-gallery" class="hidden flex-col items-center justify-center py-20 text-muted border border-dashed border-hairline rounded-2xl surface-card">
             <i data-lucide="image" class="w-8 h-8 mb-3 text-muted"></i>
             <p data-i18n="emptyGallery" class="text-sm">Nenhuma thumbnail adicionada ainda.</p>
         </div>
@@ -295,8 +213,7 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
                 <span class="font-mono-meta text-xs text-accent block mb-2" data-i18n="resultsEyebrow">Performance real no YouTube</span>
-                <h2 data-i18n="resultsTitle"
-                    class="font-head text-2xl sm:text-3xl font-semibold tracking-tight text-primary">
+                <h2 data-i18n="resultsTitle" class="font-head text-2xl sm:text-3xl font-semibold tracking-tight text-primary">
                     Melhores resultados
                 </h2>
                 <p data-i18n="resultsSub" class="text-sm text-secondary mt-1.5 max-w-xl">
@@ -313,8 +230,7 @@
     <!-- PROCESS & TOOLS SECTION -->
     <section id="process" class="max-w-6xl mx-auto px-6 py-16 md:py-24 border-t border-hairline">
         <div class="mb-12">
-            <h2 data-i18n="processTitle"
-                class="font-head text-2xl sm:text-3xl font-semibold tracking-tight text-primary">
+            <h2 data-i18n="processTitle" class="font-head text-2xl sm:text-3xl font-semibold tracking-tight text-primary">
                 Como funciona o processo
             </h2>
             <p data-i18n="processSub" class="text-sm text-secondary mt-1.5 max-w-xl">
@@ -323,32 +239,26 @@
         </div>
 
         <!-- 3 Steps -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             <div class="surface-card rounded-2xl p-6">
                 <div class="font-mono-meta text-xs text-accent mb-3">01</div>
-                <h3 data-i18n="step1Title" class="font-head text-lg font-semibold text-primary mb-2">Briefing e gancho
-                </h3>
+                <h3 data-i18n="step1Title" class="font-head text-lg font-semibold text-primary mb-2">Briefing e gancho</h3>
                 <p data-i18n="step1Desc" class="text-sm text-secondary leading-relaxed">
-                    Você envia o tema do vídeo, o título planejado e referências. Definimos juntos o conceito visual que
-                    gera mais curiosidade.
+                    Você envia o tema do vídeo, o título planejado e referências. Definimos juntos o conceito visual que gera mais curiosidade.
                 </p>
             </div>
             <div class="surface-card rounded-2xl p-6">
                 <div class="font-mono-meta text-xs text-accent mb-3">02</div>
-                <h3 data-i18n="step2Title" class="font-head text-lg font-semibold text-primary mb-2">Composição e 3D
-                </h3>
+                <h3 data-i18n="step2Title" class="font-head text-lg font-semibold text-primary mb-2">Composição e 3D</h3>
                 <p data-i18n="step2Desc" class="text-sm text-secondary leading-relaxed">
-                    Monto a cena combinando manipulação fotográfica, elementos vetoriais e iluminação 3D focada em
-                    legibilidade no feed.
+                    Monto a cena combinando manipulação fotográfica, elementos vetoriais e iluminação 3D focada em legibilidade no feed.
                 </p>
             </div>
             <div class="surface-card rounded-2xl p-6">
                 <div class="font-mono-meta text-xs text-accent mb-3">03</div>
-                <h3 data-i18n="step3Title" class="font-head text-lg font-semibold text-primary mb-2">Entrega e ajustes
-                </h3>
+                <h3 data-i18n="step3Title" class="font-head text-lg font-semibold text-primary mb-2">Entrega e ajustes</h3>
                 <p data-i18n="step3Desc" class="text-sm text-secondary leading-relaxed">
-                    Você recebe a arte em alta resolução (1280×720) pronta para subir no YouTube, com revisões inclusas
-                    até ficar ideal.
+                    Você recebe a arte em alta resolução (1280×720) pronta para subir no YouTube, com revisões inclusas até ficar ideal.
                 </p>
             </div>
         </div>
@@ -356,45 +266,37 @@
         <!-- Tools Strip -->
         <div class="surface-card rounded-2xl p-6 sm:p-8">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
-                <h3 data-i18n="toolsTitle" class="font-head text-lg font-semibold text-primary">Ferramentas principais
-                </h3>
+                <h3 data-i18n="toolsTitle" class="font-head text-lg font-semibold text-primary">Ferramentas principais</h3>
                 <span class="font-mono-meta text-xs text-muted">Workflow 2D + 3D</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="flex items-start gap-4">
-                    <div
-                        class="w-11 h-11 rounded-xl bg-[#001e36] border border-[#31a8ff]/40 flex items-center justify-center shrink-0">
+                    <div class="w-11 h-11 rounded-xl bg-[#001e36] border border-[#31a8ff]/40 flex items-center justify-center shrink-0">
                         <span class="text-[#31a8ff] text-base font-semibold font-head">Ps</span>
                     </div>
                     <div>
                         <div class="font-head font-semibold text-sm text-primary">Adobe Photoshop</div>
-                        <p data-i18n="toolsPsDesc" class="text-xs text-secondary mt-1 leading-relaxed">Manipulação,
-                            recortes, color grading e composição final.</p>
+                        <p data-i18n="toolsPsDesc" class="text-xs text-secondary mt-1 leading-relaxed">Manipulação, recortes, color grading e composição final.</p>
                     </div>
                 </div>
                 <div class="flex items-start gap-4">
-                    <div
-                        class="w-11 h-11 rounded-xl bg-[#330000] border border-[#ff9a00]/40 flex items-center justify-center shrink-0">
+                    <div class="w-11 h-11 rounded-xl bg-[#330000] border border-[#ff9a00]/40 flex items-center justify-center shrink-0">
                         <span class="text-[#ff9a00] text-base font-semibold font-head">Ai</span>
                     </div>
                     <div>
                         <div class="font-head font-semibold text-sm text-primary">Adobe Illustrator</div>
-                        <p data-i18n="toolsAiDesc" class="text-xs text-secondary mt-1 leading-relaxed">Vetores,
-                            tipografia customizada e elementos gráficos limpos.</p>
+                        <p data-i18n="toolsAiDesc" class="text-xs text-secondary mt-1 leading-relaxed">Vetores, tipografia customizada e elementos gráficos limpos.</p>
                     </div>
                 </div>
                 <div class="flex items-start gap-4">
-                    <div
-                        class="w-11 h-11 rounded-xl bg-[#2b1708] border border-[#ea7600]/40 flex items-center justify-center shrink-0 p-2">
+                    <div class="w-11 h-11 rounded-xl bg-[#2b1708] border border-[#ea7600]/40 flex items-center justify-center shrink-0 p-2">
                         <svg viewBox="0 0 256 256" class="w-full h-full fill-[#ea7600]" aria-hidden="true">
-                            <path
-                                d="M78.41,134.18 C78.47,137.52 79.54,144.01 81.13,149.08 C84.49,159.82 90.19,169.75 98.12,178.50 C106.26,187.49 116.28,194.72 127.85,199.85 C140.01,205.23 153.19,207.98 166.88,207.96 C180.55,207.94 193.73,205.14 205.90,199.71 C217.47,194.53 227.48,187.28 235.60,178.28 C243.53,169.49 249.22,159.54 252.59,148.81 C254.28,143.39 255.35,137.88 255.78,132.36 C256.20,126.92 256.02,121.47 255.25,116.02 C253.74,105.41 250.07,95.46 244.42,86.38 C239.25,78.04 232.58,70.74 224.66,64.59 L144.71,3.18 C139.25,-1.01 130.43,-1.00 124.66,3.04 C118.82,7.12 118.15,13.87 123.35,18.13 L156.68,45.27 L55.02,45.38 C46.48,45.39 38.40,50.90 36.80,57.87 C35.16,64.97 40.87,70.86 49.60,70.89 L101.12,70.82 L9.17,141.40 C0.14,148.30 -2.66,159.35 2.80,166.34 C8.35,173.44 20.14,173.46 28.90,166.38 L79.08,125.31 C79.08,125.31 78.35,130.85 78.41,134.18 Z M207.36,152.75 C197.02,163.28 182.55,169.25 166.88,169.29 C151.20,169.31 136.72,163.39 126.38,152.88 C115.33,141.86 112.21,122.85 112.79,116.24 C113.34,109.78 115.26,103.61 118.33,98.04 C121.35,92.56 125.50,87.60 130.63,83.41 C140.68,75.22 153.48,70.79 166.86,70.77 C180.26,70.75 193.05,75.15 203.11,83.31 C212.38,92.42 220.39,109.60 220.96,116.08 C221.52,122.68 220.65,129.23 218.41,135.40 C216.12,141.70 212.42,147.60 207.36,152.75 Z" />
+                            <path d="M78.41,134.18 C78.47,137.52 79.54,144.01 81.13,149.08 C84.49,159.82 90.19,169.75 98.12,178.50 C106.26,187.49 116.28,194.72 127.85,199.85 C140.01,205.23 153.19,207.98 166.88,207.96 C180.55,207.94 193.73,205.14 205.90,199.71 C217.47,194.53 227.48,187.28 235.60,178.28 C243.53,169.49 249.22,159.54 252.59,148.81 C254.28,143.39 255.35,137.88 255.78,132.36 C256.20,126.92 256.02,121.47 255.25,116.02 C253.74,105.41 250.07,95.46 244.42,86.38 C239.25,78.04 232.58,70.74 224.66,64.59 L144.71,3.18 C139.25,-1.01 130.43,-1.00 124.66,3.04 C118.82,7.12 118.15,13.87 123.35,18.13 L156.68,45.27 L55.02,45.38 C46.48,45.39 38.40,50.90 36.80,57.87 C35.16,64.97 40.87,70.86 49.60,70.89 L101.12,70.82 L9.17,141.40 C0.14,148.30 -2.66,159.35 2.80,166.34 C8.35,173.44 20.14,173.46 28.90,166.38 L79.08,125.31 C79.08,125.31 78.35,130.85 78.41,134.18 Z M207.36,152.75 C197.02,163.28 182.55,169.25 166.88,169.29 C151.20,169.31 136.72,163.39 126.38,152.88 C115.33,141.86 112.21,122.85 112.79,116.24 C113.34,109.78 115.26,103.61 118.33,98.04 C121.35,92.56 125.50,87.60 130.63,83.41 C140.68,75.22 153.48,70.79 166.86,70.77 C180.26,70.75 193.05,75.15 203.11,83.31 C212.38,92.42 220.39,109.60 220.96,116.08 C221.52,122.68 220.65,129.23 218.41,135.40 C216.12,141.70 212.42,147.60 207.36,152.75 Z"/>
                         </svg>
                     </div>
                     <div>
                         <div class="font-head font-semibold text-sm text-primary">Blender 3D</div>
-                        <p data-i18n="toolsBlenderDesc" class="text-xs text-secondary mt-1 leading-relaxed">Modelagem,
-                            cenários, iluminação realista e renderização de assets.</p>
+                        <p data-i18n="toolsBlenderDesc" class="text-xs text-secondary mt-1 leading-relaxed">Modelagem, cenários, iluminação realista e renderização de assets.</p>
                     </div>
                 </div>
             </div>
@@ -404,8 +306,7 @@
     <!-- TESTIMONIALS SECTION -->
     <section id="testimonials" class="max-w-6xl mx-auto px-6 py-16 md:py-24 border-t border-hairline">
         <div class="mb-10">
-            <h2 data-i18n="testimonialsTitle"
-                class="font-head text-2xl sm:text-3xl font-semibold tracking-tight text-primary">
+            <h2 data-i18n="testimonialsTitle" class="font-head text-2xl sm:text-3xl font-semibold tracking-tight text-primary">
                 O que criadores dizem
             </h2>
             <p data-i18n="testimonialsSub" class="text-sm text-secondary mt-1.5">
@@ -414,7 +315,7 @@
         </div>
 
         <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- Injected via JS from PORTFOLIO_CONFIG -->
+            <!-- Injected via JS -->
         </div>
     </section>
 
@@ -422,8 +323,7 @@
     <section id="faq" class="max-w-6xl mx-auto px-6 py-16 md:py-24 border-t border-hairline">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div class="lg:col-span-4">
-                <h2 data-i18n="faqTitle"
-                    class="font-head text-2xl sm:text-3xl font-semibold tracking-tight text-primary">
+                <h2 data-i18n="faqTitle" class="font-head text-2xl sm:text-3xl font-semibold tracking-tight text-primary">
                     Perguntas frequentes
                 </h2>
                 <p data-i18n="faqSub" class="text-sm text-secondary mt-2 leading-relaxed">
@@ -438,26 +338,22 @@
 
     <!-- ABOUT & CONTACT SECTION -->
     <section id="about" class="max-w-6xl mx-auto px-6 py-16 md:py-24 border-t border-hairline">
-        <div class="surface-card rounded-2xl p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
+        <div class="surface-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
             <div class="md:col-span-4 flex flex-col items-center md:items-start">
-                <div
-                    class="w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden border border-hairline surface-subtle">
+                <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden border border-hairline surface-subtle">
                     <img src="profile_avatar.png" alt="PEU" class="w-full h-full object-cover" loading="lazy">
                 </div>
                 <div class="mt-4 flex flex-wrap gap-2 justify-center md:justify-start">
-                    <span
-                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md surface-subtle text-xs text-secondary">
-                        <i data-lucide="image" class="w-3.5 h-3.5 text-muted"></i>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full surface-subtle text-xs text-secondary">
+                        <i data-lucide="image" class="w-3.5 h-3.5 text-accent"></i>
                         <span>Thumbnails</span>
                     </span>
-                    <span
-                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md surface-subtle text-xs text-secondary">
-                        <i data-lucide="layers" class="w-3.5 h-3.5 text-muted"></i>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full surface-subtle text-xs text-secondary">
+                        <i data-lucide="layers" class="w-3.5 h-3.5 text-accent"></i>
                         <span>Photo Manipulation</span>
                     </span>
-                    <span
-                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md surface-subtle text-xs text-secondary">
-                        <i data-lucide="box" class="w-3.5 h-3.5 text-muted"></i>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full surface-subtle text-xs text-secondary">
+                        <i data-lucide="box" class="w-3.5 h-3.5 text-accent"></i>
                         <span>Blender 3D</span>
                     </span>
                 </div>
@@ -465,16 +361,12 @@
 
             <div class="md:col-span-8 flex flex-col gap-5 text-center md:text-left">
                 <div>
-                    <span class="font-mono-meta text-xs text-accent block mb-2" data-i18n="aboutBadge">Sobre e
-                        contato</span>
-                    <h2 data-i18n="aboutTitle"
-                        class="font-head text-2xl sm:text-3xl font-semibold tracking-tight text-primary mb-3">
+                    <span class="font-mono-meta text-xs text-accent block mb-2" data-i18n="aboutBadge">Sobre e contato</span>
+                    <h2 data-i18n="aboutTitle" class="font-head text-2xl sm:text-3xl font-semibold tracking-tight text-primary mb-3">
                         Vamos elevar o CTR do seu canal
                     </h2>
                     <p data-i18n="aboutText" class="text-sm sm:text-base text-secondary leading-relaxed max-w-2xl">
-                        Sou o PEU, designer especializado em thumbnails para criadores de conteúdo. Combino Photoshop,
-                        Illustrator e Blender 3D para transformar ideias de vídeo em capas claras, memoráveis e
-                        competitivas no feed.
+                        Sou o PEU, designer especializado em thumbnails para criadores de conteúdo. Combino Photoshop, Illustrator e Blender 3D para transformar ideias de vídeo em capas claras, memoráveis e competitivas no feed.
                     </p>
                 </div>
 
@@ -482,16 +374,13 @@
                 <div class="pt-5 border-t border-hairline">
                     <div class="text-xs text-muted mb-3 font-medium" data-i18n="contactChannelsLabel">Chame diretamente no Discord para solicitar orçamento</div>
                     <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
-                        <button id="btn-copy-discord" type="button" class="btn-primary relative">
-                            <svg class="w-4 h-4 fill-current" viewBox="0 0 127.14 96.36" aria-hidden="true">
-                                <path
-                                    d="M107.7,8.07A105.15,105.15,0,0,0,77.26,0a77.19,77.19,0,0,0-3.3,6.83A96.67,96.67,0,0,0,52.88,6.83,77.19,77.19,0,0,0,49.58,0,105.15,105.15,0,0,0,19.14,8.07C3,32.22-1.42,55.77,1,79a105.77,105.77,0,0,0,32,16.15,77.7,77.7,0,0,0,6.77-11,68.56,68.56,0,0,1-10.74-5.12c.91-.66,1.8-1.34,2.65-2a75.58,75.58,0,0,0,64,0c.85.71,1.74,1.39,2.65,2a68.56,68.56,0,0,1-10.74,5.12,77.7,77.7,0,0,0,6.77,11,105.77,105.77,0,0,0,32-16.15C129.35,55.77,124.62,32.22,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53S36.18,40.36,42.45,40.36,53.83,46,53.83,53,48.72,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.24,60,73.24,53S78.41,40.36,84.69,40.36,96.07,46,96.07,53,91,65.69,84.69,65.69Z" />
+                        <button id="btn-copy-discord" type="button" class="pill-btn relative">
+                            <svg class="w-4 h-4 fill-current text-accent" viewBox="0 0 127.14 96.36" aria-hidden="true">
+                                <path d="M107.7,8.07A105.15,105.15,0,0,0,77.26,0a77.19,77.19,0,0,0-3.3,6.83A96.67,96.67,0,0,0,52.88,6.83,77.19,77.19,0,0,0,49.58,0,105.15,105.15,0,0,0,19.14,8.07C3,32.22-1.42,55.77,1,79a105.77,105.77,0,0,0,32,16.15,77.7,77.7,0,0,0,6.77-11,68.56,68.56,0,0,1-10.74-5.12c.91-.66,1.8-1.34,2.65-2a75.58,75.58,0,0,0,64,0c.85.71,1.74,1.39,2.65,2a68.56,68.56,0,0,1-10.74,5.12,77.7,77.7,0,0,0,6.77,11,105.77,105.77,0,0,0,32-16.15C129.35,55.77,124.62,32.22,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53S36.18,40.36,42.45,40.36,53.83,46,53.83,53,48.72,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.24,60,73.24,53S78.41,40.36,84.69,40.36,96.07,46,96.07,53,91,65.69,84.69,65.69Z"/>
                             </svg>
                             <span id="discord-handle">peuzadaxx</span>
-                            <i data-lucide="copy" class="w-3.5 h-3.5 opacity-80"></i>
-                            <span id="discord-tooltip"
-                                class="absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-zinc-900 text-white text-xs opacity-0 pointer-events-none transition-opacity whitespace-nowrap"
-                                data-i18n="copied">Copiado</span>
+                            <i data-lucide="copy" class="w-3.5 h-3.5 opacity-70"></i>
+                            <span id="discord-tooltip" class="absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-zinc-900 text-white text-xs opacity-0 pointer-events-none transition-opacity whitespace-nowrap" data-i18n="copied">Copiado</span>
                         </button>
                     </div>
                 </div>
@@ -501,30 +390,23 @@
 
     <!-- FOOTER -->
     <footer class="border-t border-hairline py-10">
-        <div
-            class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
             <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                <span class="w-2 h-2 rounded-full bg-accent-dot"></span>
                 <span>© <span id="current-year"></span> PEU</span>
             </div>
-            <div class="font-mono-meta" data-i18n="footerTagline">Thumbnails 16:9 · Photoshop · Illustrator · Blender 3D
-            </div>
+            <div class="font-mono-meta" data-i18n="footerTagline">Thumbnails 16:9 · Photoshop · Illustrator · Blender 3D</div>
         </div>
     </footer>
 
     <!-- LIGHTBOX + YOUTUBE SIMULATOR MODAL -->
-    <div id="lightbox-modal"
-        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
-        role="dialog" aria-modal="true" aria-labelledby="lb-title">
-        <div class="surface-card rounded-2xl w-full max-w-5xl max-h-[92vh] overflow-hidden flex flex-col">
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+        <div class="surface-modal rounded-2xl w-full max-w-5xl max-h-[92vh] overflow-hidden flex flex-col">
             <!-- Modal Header -->
             <div class="px-5 py-3.5 border-b border-hairline flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2">
-                    <button id="lb-tab-view" type="button"
-                        class="px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors"
-                        data-i18n="lbViewTab">Visualização</button>
-                    <button id="lb-tab-yt" type="button"
-                        class="px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors flex items-center gap-1.5">
+                    <button id="lb-tab-view" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors" data-i18n="lbViewTab">Visualização</button>
+                    <button id="lb-tab-yt" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors flex items-center gap-1.5">
                         <i data-lucide="play-square" class="w-3.5 h-3.5"></i>
                         <span data-i18n="lbYtTab">Simular no YouTube</span>
                     </button>
@@ -553,15 +435,12 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <div class="flex items-center gap-2 mb-1">
-                                <span id="lb-cat"
-                                    class="px-2 py-0.5 rounded bg-red-600/10 text-accent text-xs font-medium"></span>
-                                <span id="lb-metric"
-                                    class="hidden px-2 py-0.5 rounded surface-subtle font-mono-meta text-xs text-secondary"></span>
+                                <span id="lb-cat" class="px-2.5 py-0.5 rounded-full bg-[#2d5bff]/10 text-accent text-xs font-medium"></span>
+                                <span id="lb-metric" class="hidden px-2.5 py-0.5 rounded-full surface-subtle font-mono-meta text-xs text-secondary"></span>
                             </div>
                             <h3 id="lb-title" class="font-head text-lg font-semibold text-primary"></h3>
                         </div>
-                        <a id="lb-video-link" href="#" target="_blank" rel="noopener noreferrer"
-                            class="hidden btn-secondary text-xs">
+                        <a id="lb-video-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden btn-secondary text-xs">
                             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             <span data-i18n="watchVideo">Ver vídeo no YouTube</span>
                         </a>
@@ -573,8 +452,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div class="flex-1 min-w-[220px]">
                             <label for="yt-sim-title-input" class="sr-only">Título de teste</label>
-                            <input id="yt-sim-title-input" type="text" class="field-input text-xs"
-                                placeholder="Teste o título do vídeo no feed...">
+                            <input id="yt-sim-title-input" type="text" class="field-input text-xs" placeholder="Teste o título do vídeo no feed...">
                         </div>
                         <div class="flex items-center gap-2">
                             <button id="yt-toggle-theme" type="button" class="btn-secondary py-1.5 px-3 text-xs">
@@ -589,29 +467,23 @@
                     </div>
 
                     <!-- Simulated YouTube Shell -->
-                    <div id="yt-sim-shell"
-                        class="yt-sim-dark rounded-xl border border-hairline overflow-hidden transition-colors">
-                        <!-- Fake YT Topbar -->
+                    <div id="yt-sim-shell" class="yt-sim-dark rounded-xl border border-hairline overflow-hidden transition-colors">
                         <div class="px-4 py-2.5 border-b yt-border flex items-center justify-between gap-3">
                             <div class="flex items-center gap-1.5 font-semibold text-sm tracking-tight">
                                 <span class="w-5 h-3.5 rounded bg-red-600 inline-flex items-center justify-center">
-                                    <span
-                                        class="w-0 h-0 border-y-[3px] border-y-transparent border-l-[5px] border-l-white ml-0.5"></span>
+                                    <span class="w-0 h-0 border-y-[3px] border-y-transparent border-l-[5px] border-l-white ml-0.5"></span>
                                 </span>
                                 <span>YouTube</span>
                             </div>
                             <div class="hidden sm:flex items-center gap-2 text-xs">
-                                <span class="px-2.5 py-1 rounded-md yt-chip-active font-medium"
-                                    data-i18n="ytAll">Tudo</span>
+                                <span class="px-2.5 py-1 rounded-md yt-chip-active font-medium" data-i18n="ytAll">Tudo</span>
                                 <span class="px-2.5 py-1 rounded-md yt-chip">Gaming</span>
                                 <span class="px-2.5 py-1 rounded-md yt-chip">Podcasts</span>
                                 <span class="px-2.5 py-1 rounded-md yt-chip">Ao vivo</span>
                             </div>
                         </div>
 
-                        <!-- Simulated Feed Grid -->
-                        <div id="yt-sim-grid"
-                            class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mx-auto transition-all">
+                        <div id="yt-sim-grid" class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mx-auto transition-all">
                             <!-- Injected via JS -->
                         </div>
                     </div>
@@ -621,40 +493,32 @@
     </div>
 
     <!-- ADMIN MODAL -->
-    <div id="admin-modal"
-        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
-        role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
-        <div id="admin-modal-card" class="surface-card rounded-2xl w-full max-w-5xl max-h-[92vh] overflow-y-auto p-6 sm:p-8 relative">
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+        <div id="admin-modal-card" class="surface-modal rounded-2xl w-full max-w-5xl max-h-[92vh] overflow-y-auto p-6 sm:p-8 relative">
             <button id="btn-close-modal" type="button" class="icon-btn absolute top-5 right-5" aria-label="Fechar">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
 
-            <!-- VIEW: LOGIN (Firebase Email/Password) -->
+            <!-- VIEW: LOGIN -->
             <div id="view-login" class="flex flex-col gap-4 max-w-md mx-auto py-4">
                 <div class="flex items-center gap-3 pr-10">
-                    <div
-                        class="w-10 h-10 rounded-xl bg-red-600/10 text-accent flex items-center justify-center shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-[#2d5bff]/10 text-accent flex items-center justify-center shrink-0">
                         <i data-lucide="lock" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h2 id="admin-modal-title" data-i18n="adminLogin"
-                            class="font-head text-lg font-semibold text-primary">Acesso administrativo</h2>
+                        <h2 id="admin-modal-title" data-i18n="adminLogin" class="font-head text-lg font-semibold text-primary">Acesso administrativo</h2>
                         <p data-i18n="adminLoginSub" class="text-xs text-muted">Entre com sua conta Firebase Auth</p>
                     </div>
                 </div>
 
                 <form id="form-login" class="flex flex-col gap-3 mt-2">
                     <div class="flex flex-col gap-1.5">
-                        <label for="input-email" data-i18n="emailLabel"
-                            class="text-xs font-medium text-secondary">E-mail</label>
-                        <input type="email" id="input-email" class="field-input" placeholder="seu@email.com"
-                            autocomplete="username" required>
+                        <label for="input-email" data-i18n="emailLabel" class="text-xs font-medium text-secondary">E-mail</label>
+                        <input type="email" id="input-email" class="field-input" placeholder="seu@email.com" autocomplete="username" required>
                     </div>
                     <div class="flex flex-col gap-1.5">
-                        <label for="input-password" data-i18n="passwordLabel"
-                            class="text-xs font-medium text-secondary">Senha</label>
-                        <input type="password" id="input-password" class="field-input" placeholder="••••••••"
-                            autocomplete="current-password" required>
+                        <label for="input-password" data-i18n="passwordLabel" class="text-xs font-medium text-secondary">Senha</label>
+                        <input type="password" id="input-password" class="field-input" placeholder="••••••••" autocomplete="current-password" required>
                     </div>
                     <p id="login-error" class="hidden text-xs text-red-600 font-medium"></p>
                     <button type="submit" id="btn-login-submit" class="btn-primary w-full mt-1">
@@ -670,20 +534,16 @@
                         <h2 data-i18n="adminPanel" class="font-head text-xl font-semibold text-primary">Painel de controle</h2>
                         <p id="admin-user-email" class="text-xs text-muted font-mono-meta mt-0.5"></p>
                     </div>
-                    <button id="btn-logout" type="button" data-i18n="logout"
-                        class="text-xs text-muted hover:text-accent underline cursor-pointer">
+                    <button id="btn-logout" type="button" data-i18n="logout" class="text-xs text-muted hover:text-accent underline cursor-pointer">
                         Sair
                     </button>
                 </div>
 
                 <!-- Tabs -->
-                <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-xl surface-subtle">
-                    <button id="tab-upload" type="button" data-i18n="tabThumbs"
-                        class="py-2.5 text-xs font-medium rounded-lg cursor-pointer transition-colors">Thumbnails</button>
-                    <button id="tab-filters" type="button" data-i18n="tabFilters"
-                        class="py-2.5 text-xs font-medium rounded-lg cursor-pointer transition-colors">Categorias</button>
-                    <button id="tab-reviews" type="button" data-i18n="tabReviews"
-                        class="py-2.5 text-xs font-medium rounded-lg cursor-pointer transition-colors">Avaliações</button>
+                <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-full surface-subtle">
+                    <button id="tab-upload" type="button" data-i18n="tabThumbs" class="py-2 text-xs font-medium rounded-full cursor-pointer transition-colors">Thumbnails</button>
+                    <button id="tab-filters" type="button" data-i18n="tabFilters" class="py-2 text-xs font-medium rounded-full cursor-pointer transition-colors">Categorias</button>
+                    <button id="tab-reviews" type="button" data-i18n="tabReviews" class="py-2 text-xs font-medium rounded-full cursor-pointer transition-colors">Avaliações</button>
                 </div>
 
                 <!-- TAB 1: UPLOAD / EDIT THUMBNAIL -->
@@ -692,61 +552,47 @@
                         <input type="hidden" id="edit-thumb-id" value="">
 
                         <div class="flex items-center justify-between">
-                            <span id="form-upload-heading" class="text-sm font-semibold text-primary"
-                                data-i18n="addThumb">Nova thumbnail</span>
-                            <button id="btn-cancel-edit" type="button"
-                                class="hidden text-xs text-muted hover:text-primary underline cursor-pointer"
-                                data-i18n="cancelEdit">Cancelar edição</button>
+                            <span id="form-upload-heading" class="text-sm font-semibold text-primary" data-i18n="addThumb">Nova thumbnail</span>
+                            <button id="btn-cancel-edit" type="button" class="hidden text-xs text-muted hover:text-primary underline cursor-pointer" data-i18n="cancelEdit">Cancelar edição</button>
                         </div>
 
                         <div class="flex flex-col gap-1">
-                            <label for="input-title" data-i18n="thumbTitle"
-                                class="text-xs font-medium text-secondary">Título</label>
-                            <input type="text" id="input-title" class="field-input"
-                                placeholder="Ex: Sobrevivi 100 dias no Minecraft" required>
+                            <label for="input-title" data-i18n="thumbTitle" class="text-xs font-medium text-secondary">Título</label>
+                            <input type="text" id="input-title" class="field-input" placeholder="Ex: Sobrevivi 100 dias no Minecraft" required>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="flex flex-col gap-1">
-                                <label for="select-category" data-i18n="selectCategory"
-                                    class="text-xs font-medium text-secondary">Categoria</label>
+                                <label for="select-category" data-i18n="selectCategory" class="text-xs font-medium text-secondary">Categoria</label>
                                 <select id="select-category" class="field-input" required>
                                     <option value="" disabled selected>Selecione...</option>
                                 </select>
                             </div>
                             <div class="flex flex-col gap-1">
-                                <label for="input-metric" data-i18n="metricLabel"
-                                    class="text-xs font-medium text-secondary">Resultado (opcional)</label>
-                                <input type="text" id="input-metric" class="field-input"
-                                    placeholder="Ex: 12.4% CTR · 420k views">
+                                <label for="input-metric" data-i18n="metricLabel" class="text-xs font-medium text-secondary">Resultado (opcional)</label>
+                                <input type="text" id="input-metric" class="field-input" placeholder="Ex: 12.4% CTR · 420k views">
                             </div>
                         </div>
 
                         <div class="flex flex-col gap-1">
-                            <label for="input-video-url" data-i18n="videoUrlLabel"
-                                class="text-xs font-medium text-secondary">Link do vídeo no YouTube (opcional)</label>
-                            <input type="url" id="input-video-url" class="field-input"
-                                placeholder="https://youtube.com/watch?v=...">
+                            <label for="input-video-url" data-i18n="videoUrlLabel" class="text-xs font-medium text-secondary">Link do vídeo no YouTube (opcional)</label>
+                            <input type="url" id="input-video-url" class="field-input" placeholder="https://youtube.com/watch?v=...">
                         </div>
 
                         <label class="flex items-center gap-2 text-xs text-secondary cursor-pointer select-none">
-                            <input type="checkbox" id="input-featured" class="rounded accent-red-600">
+                            <input type="checkbox" id="input-featured" class="rounded accent-[#2d5bff]">
                             <span data-i18n="featuredLabel">Destacar no topo da galeria</span>
                         </label>
 
                         <div class="flex flex-col gap-1">
-                            <label for="input-file" data-i18n="selectImage"
-                                class="text-xs font-medium text-secondary">Imagem (16:9)</label>
-                            <div
-                                class="relative border border-dashed border-hairline hover:border-red-600/50 rounded-xl p-5 flex flex-col items-center justify-center gap-2 surface-subtle cursor-pointer overflow-hidden min-h-[124px] transition-colors">
-                                <img id="image-preview" src="" alt="Preview"
-                                    class="hidden absolute inset-0 w-full h-full object-cover opacity-80">
+                            <label for="input-file" data-i18n="selectImage" class="text-xs font-medium text-secondary">Imagem (16:9)</label>
+                            <div class="relative border border-dashed border-hairline hover:border-[#2d5bff]/60 rounded-xl p-5 flex flex-col items-center justify-center gap-2 surface-subtle cursor-pointer overflow-hidden min-h-[124px] transition-colors">
+                                <img id="image-preview" src="" alt="Preview" class="hidden absolute inset-0 w-full h-full object-cover opacity-80">
                                 <div id="image-placeholder" class="flex flex-col items-center text-muted">
                                     <i data-lucide="upload" class="w-5 h-5 mb-1"></i>
                                     <span class="text-xs" data-i18n="clickToUpload">Clique para selecionar imagem</span>
                                 </div>
-                                <input type="file" id="input-file" accept="image/*"
-                                    class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                                <input type="file" id="input-file" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
                             </div>
                             <span id="no-cat-warning" class="hidden text-xs text-amber-600">Adicione uma categoria primeiro na aba Categorias.</span>
                         </div>
@@ -769,16 +615,14 @@
                 <!-- TAB 2: CATEGORIES -->
                 <div id="panel-filters" class="hidden flex-col gap-4 max-w-xl">
                     <form id="form-add-category" class="flex gap-2">
-                        <input type="text" id="input-category" class="field-input flex-1"
-                            placeholder="Ex: Minecraft, IRL, Finanças" required>
+                        <input type="text" id="input-category" class="field-input flex-1" placeholder="Ex: Minecraft, IRL, Finanças" required>
                         <button type="submit" class="btn-primary px-4" aria-label="Adicionar categoria">
                             <i data-lucide="plus" class="w-4 h-4"></i>
                         </button>
                     </form>
                     <div class="surface-subtle rounded-xl p-2 max-h-80 overflow-y-auto">
                         <ul id="admin-category-list" class="flex flex-col gap-1"></ul>
-                        <p id="empty-categories-msg" data-i18n="noCategories"
-                            class="hidden text-center text-muted text-xs py-6">Nenhuma categoria cadastrada.</p>
+                        <p id="empty-categories-msg" data-i18n="noCategories" class="hidden text-center text-muted text-xs py-6">Nenhuma categoria cadastrada.</p>
                     </div>
                 </div>
 
@@ -788,53 +632,39 @@
                         <input type="hidden" id="edit-review-id" value="">
 
                         <div class="flex items-center justify-between">
-                            <span id="form-review-heading" class="text-sm font-semibold text-primary"
-                                data-i18n="addReview">Nova avaliação</span>
-                            <button id="btn-cancel-review-edit" type="button"
-                                class="hidden text-xs text-muted hover:text-primary underline cursor-pointer"
-                                data-i18n="cancelEdit">Cancelar edição</button>
+                            <span id="form-review-heading" class="text-sm font-semibold text-primary" data-i18n="addReview">Nova avaliação</span>
+                            <button id="btn-cancel-review-edit" type="button" class="hidden text-xs text-muted hover:text-primary underline cursor-pointer" data-i18n="cancelEdit">Cancelar edição</button>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="flex flex-col gap-1">
-                                <label for="input-review-name" data-i18n="reviewNameLabel"
-                                    class="text-xs font-medium text-secondary">Nome do cliente</label>
-                                <input type="text" id="input-review-name" class="field-input"
-                                    placeholder="Ex: Lucas Mendes" required>
+                                <label for="input-review-name" data-i18n="reviewNameLabel" class="text-xs font-medium text-secondary">Nome do cliente</label>
+                                <input type="text" id="input-review-name" class="field-input" placeholder="Ex: Lucas Mendes" required>
                             </div>
                             <div class="flex flex-col gap-1">
-                                <label for="input-review-metric" data-i18n="metricLabel"
-                                    class="text-xs font-medium text-secondary">Resultado (opcional)</label>
-                                <input type="text" id="input-review-metric" class="field-input"
-                                    placeholder="Ex: +4.2% CTR">
+                                <label for="input-review-metric" data-i18n="metricLabel" class="text-xs font-medium text-secondary">Resultado (opcional)</label>
+                                <input type="text" id="input-review-metric" class="field-input" placeholder="Ex: +4.2% CTR">
                             </div>
                         </div>
 
                         <div class="flex flex-col gap-1">
-                            <label for="input-review-channel" data-i18n="reviewChannelLabel"
-                                class="text-xs font-medium text-secondary">Canal / nicho</label>
-                            <input type="text" id="input-review-channel" class="field-input"
-                                placeholder="Ex: Canal de Gaming · 340k inscritos" required>
+                            <label for="input-review-channel" data-i18n="reviewChannelLabel" class="text-xs font-medium text-secondary">Canal / nicho</label>
+                            <input type="text" id="input-review-channel" class="field-input" placeholder="Ex: Canal de Gaming · 340k inscritos" required>
                         </div>
 
                         <div class="flex flex-col gap-1">
-                            <label for="select-review-thumb" data-i18n="reviewThumbLabel"
-                                class="text-xs font-medium text-secondary">Thumbnail marcada na avaliação</label>
+                            <label for="select-review-thumb" data-i18n="reviewThumbLabel" class="text-xs font-medium text-secondary">Thumbnail marcada na avaliação</label>
                             <select id="select-review-thumb" class="field-input">
                                 <option value="">Nenhuma thumbnail marcada</option>
                             </select>
-                            <div id="review-thumb-preview-wrap"
-                                class="hidden mt-2 relative aspect-video rounded-lg overflow-hidden border border-hairline bg-zinc-900">
-                                <img id="review-thumb-preview" src="" alt="Preview da thumbnail marcada"
-                                    class="w-full h-full object-cover">
+                            <div id="review-thumb-preview-wrap" class="hidden mt-2 relative aspect-video rounded-lg overflow-hidden border border-hairline bg-zinc-900">
+                                <img id="review-thumb-preview" src="" alt="Preview da thumbnail marcada" class="w-full h-full object-cover">
                             </div>
                         </div>
 
                         <div class="flex flex-col gap-1">
-                            <label for="input-review-quote" data-i18n="reviewQuoteLabel"
-                                class="text-xs font-medium text-secondary">Depoimento</label>
-                            <textarea id="input-review-quote" rows="3" class="field-input resize-none"
-                                placeholder="O que o cliente falou sobre o seu trabalho..." required></textarea>
+                            <label for="input-review-quote" data-i18n="reviewQuoteLabel" class="text-xs font-medium text-secondary">Depoimento</label>
+                            <textarea id="input-review-quote" rows="3" class="field-input resize-none" placeholder="O que o cliente falou sobre o seu trabalho..." required></textarea>
                         </div>
 
                         <button type="submit" id="btn-save-review" class="btn-primary w-full mt-1">
@@ -857,5 +687,4 @@
 
     <script type="module" src="app.js"></script>
 </body>
-
 </html>
