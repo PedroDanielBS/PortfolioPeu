@@ -28,6 +28,29 @@ import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase
 // ============================================================================
 const PORTFOLIO_CONFIG = {
     discord: "peuzadaxx",
+    bestResults: [
+        {
+            id: "nI99M2mNKZk",
+            url: "https://youtu.be/nI99M2mNKZk",
+            title: "A rotina de jejum que me fez perder 20 kg: passo a passo!",
+            channel: "Dr. Bruno Monteze",
+            metric: ""
+        },
+        {
+            id: "-hKLvH1UEPE",
+            url: "https://youtu.be/-hKLvH1UEPE",
+            title: "FAZER JEJUM NUNCA FOI TÃO FÁCIL!",
+            channel: "Dr. Bruno Monteze",
+            metric: ""
+        },
+        {
+            id: "6paKpTodTr4",
+            url: "https://youtu.be/6paKpTodTr4",
+            title: "I Dominated Lane on Billy - Deadlock Billy Gameplay Ranked",
+            channel: "ScarTalon",
+            metric: ""
+        }
+    ],
     defaultTestimonials: {
         pt: [
             {
@@ -148,10 +171,15 @@ const appId = "portfolio-peu";
 const dict = {
     pt: {
         navWork: "Trabalhos",
+        navResults: "Resultados",
         navProcess: "Processo",
         navTestimonials: "Avaliações",
         navFaq: "FAQ",
         navAbout: "Contato",
+        resultsEyebrow: "Performance real no YouTube",
+        resultsTitle: "Melhores resultados",
+        resultsSub: "Vídeos publicados no YouTube com thumbnails produzidas por mim — clique para assistir ou testar no simulador.",
+        watchOnYoutube: "Assistir no YouTube",
         freelance: "Disponível para novos projetos",
         heroTitle: "Thumbnails desenhadas para gerar cliques",
         heroSub: "Composição em Photoshop, vetores no Illustrator e cenários no Blender 3D pensados para destacar seus vídeos no feed do YouTube e elevar o CTR.",
@@ -245,10 +273,15 @@ const dict = {
     },
     en: {
         navWork: "Work",
+        navResults: "Results",
         navProcess: "Process",
         navTestimonials: "Reviews",
         navFaq: "FAQ",
         navAbout: "Contact",
+        resultsEyebrow: "Real YouTube performance",
+        resultsTitle: "Best results",
+        resultsSub: "Published YouTube videos featuring my thumbnails — click to watch or test inside the feed simulator.",
+        watchOnYoutube: "Watch on YouTube",
         freelance: "Available for new projects",
         heroTitle: "Thumbnails designed to earn clicks",
         heroSub: "Photoshop compositing, Illustrator vectors, and Blender 3D scenes built to make your videos stand out in the YouTube feed and lift CTR.",
@@ -463,6 +496,8 @@ const dom = {
     galleryLoading: document.getElementById("gallery-loading"),
     emptyGallery: document.getElementById("empty-gallery"),
 
+    resultsGrid: document.getElementById("results-grid"),
+
     testimonialsGrid: document.getElementById("testimonials-grid"),
     faqList: document.getElementById("faq-list"),
     btnCopyDiscord: document.getElementById("btn-copy-discord"),
@@ -581,6 +616,7 @@ const updateTranslations = () => {
 
     renderFilters();
     renderGallery();
+    renderBestResults();
     renderTestimonials();
     renderFaq();
     updateAdminCategorySelect();
@@ -589,6 +625,81 @@ const updateTranslations = () => {
     renderAdminCategoryList();
     renderAdminReviewList();
     lucide.createIcons();
+};
+
+const getYoutubeThumbUrl = (videoId) =>
+    `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/maxresdefault.jpg`;
+
+const getYoutubeThumbFallback = (videoId) =>
+    `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`;
+
+const renderBestResults = () => {
+    if (!dom.resultsGrid) return;
+    const t = dict[currentLang];
+
+    dom.resultsGrid.innerHTML = PORTFOLIO_CONFIG.bestResults
+        .map((item, idx) => {
+            const thumbUrl = getYoutubeThumbUrl(item.id);
+            const fallbackUrl = getYoutubeThumbFallback(item.id);
+            return `
+            <article class="thumb-card group flex flex-col" data-result-idx="${idx}">
+                <div class="result-open-trigger relative aspect-video bg-zinc-900 overflow-hidden cursor-pointer">
+                    <img src="${thumbUrl}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async"
+                        onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallbackUrl}';}"
+                        class="w-full h-full object-cover">
+                    <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-black/80 text-white font-mono-meta text-[11px] flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>YouTube
+                    </span>
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors flex items-end justify-end p-3">
+                        <button type="button" class="result-sim-trigger opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity px-2.5 py-1.5 rounded-lg bg-black/85 text-white text-xs font-medium flex items-center gap-1.5 cursor-pointer">
+                            <i data-lucide="play-square" class="w-3.5 h-3.5"></i>
+                            <span>${escapeHtml(t.simulateShort)}</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-4 flex flex-col justify-between gap-3 flex-1">
+                    <div>
+                        <h3 class="result-open-trigger font-head text-sm font-semibold text-primary leading-snug line-clamp-2 cursor-pointer hover:text-accent transition-colors">${escapeHtml(item.title)}</h3>
+                        <div class="flex items-center gap-2 mt-1.5 text-xs text-muted">
+                            <span class="truncate">${escapeHtml(item.channel)}</span>
+                            ${item.metric ? `<span>·</span><span class="font-mono-meta text-accent shrink-0">${escapeHtml(item.metric)}</span>` : ""}
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-hairline flex items-center justify-between gap-2">
+                        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-secondary hover:text-primary inline-flex items-center gap-1.5 transition-colors">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <span>${escapeHtml(t.watchOnYoutube)}</span>
+                        </a>
+                        <button type="button" class="result-sim-trigger text-xs font-medium text-accent hover:underline inline-flex items-center gap-1 cursor-pointer">
+                            <span>${escapeHtml(t.simulateShort)}</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            `;
+        })
+        .join("");
+
+    lucide.createIcons();
+};
+
+const hydrateBestResultsMetadata = async () => {
+    await Promise.all(
+        PORTFOLIO_CONFIG.bestResults.map(async (item) => {
+            try {
+                const res = await fetch(
+                    `https://noembed.com/embed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${item.id}`)}`
+                );
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data?.title) item.title = data.title;
+                if (data?.author_name) item.channel = data.author_name;
+            } catch (_) {
+                // Keep fallback metadata
+            }
+        })
+    );
+    renderBestResults();
 };
 
 const renderTestimonials = () => {
@@ -1404,6 +1515,28 @@ const setupEventListeners = () => {
         if (thumbId) openLightbox(thumbId, "view", true);
     });
 
+    // Best Results click -> open in Lightbox or YouTube Simulator
+    dom.resultsGrid?.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
+        const card = e.target.closest("[data-result-idx]");
+        if (!card) return;
+        const idx = Number(card.dataset.resultIdx);
+        const tab = e.target.closest(".result-sim-trigger") ? "yt" : "view";
+        lbFilteredList = PORTFOLIO_CONFIG.bestResults.map((item) => ({
+            id: `yt-${item.id}`,
+            title: item.title,
+            category: item.channel,
+            metric: item.metric,
+            videoUrl: item.url,
+            image: getYoutubeThumbUrl(item.id)
+        }));
+        lbIndex = Number.isNaN(idx) ? 0 : idx;
+        lbActiveTab = tab;
+        dom.lbModal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+        renderLightboxContent();
+    });
+
     // See more
     dom.btnSeeMore?.addEventListener("click", () => {
         showAllThumbs = true;
@@ -1742,6 +1875,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     updateTranslations();
+    hydrateBestResultsMetadata();
     setupEventListeners();
     initAuth();
 });

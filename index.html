@@ -71,6 +71,7 @@
             <!-- Desktop Navigation -->
             <nav class="hidden md:flex items-center gap-6" aria-label="Navegação principal">
                 <a href="#gallery" class="nav-link" data-i18n="navWork">Trabalhos</a>
+                <a href="#results" class="nav-link" data-i18n="navResults">Resultados</a>
                 <a href="#process" class="nav-link" data-i18n="navProcess">Processo</a>
                 <a href="#testimonials" class="nav-link" data-i18n="navTestimonials">Avaliações</a>
                 <a href="#faq" class="nav-link" data-i18n="navFaq">FAQ</a>
@@ -105,6 +106,9 @@
                 <a href="#gallery"
                     class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5"
                     data-i18n="navWork">Trabalhos</a>
+                <a href="#results"
+                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5"
+                    data-i18n="navResults">Resultados</a>
                 <a href="#process"
                     class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5"
                     data-i18n="navProcess">Processo</a>
@@ -283,6 +287,26 @@
             class="hidden flex-col items-center justify-center py-20 text-muted border border-dashed border-hairline rounded-2xl surface-card">
             <i data-lucide="image" class="w-8 h-8 mb-3 text-muted"></i>
             <p data-i18n="emptyGallery" class="text-sm">Nenhuma thumbnail adicionada ainda.</p>
+        </div>
+    </section>
+
+    <!-- BEST RESULTS SECTION -->
+    <section id="results" class="max-w-6xl mx-auto px-6 py-16 md:py-24 border-t border-hairline">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+                <span class="font-mono-meta text-xs text-accent block mb-2" data-i18n="resultsEyebrow">Performance real no YouTube</span>
+                <h2 data-i18n="resultsTitle"
+                    class="font-head text-2xl sm:text-3xl font-semibold tracking-tight text-primary">
+                    Melhores resultados
+                </h2>
+                <p data-i18n="resultsSub" class="text-sm text-secondary mt-1.5 max-w-xl">
+                    Vídeos publicados no YouTube com thumbnails produzidas por mim — clique para assistir ou testar no simulador.
+                </p>
+            </div>
+        </div>
+
+        <div id="results-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Injected via JS -->
         </div>
     </section>
 
