@@ -1,504 +1,473 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio - PEU</title>
+    <title>PEU — Designer de Thumbnails para YouTube</title>
+    <meta name="description"
+        content="Portfólio de PEU, designer especializado em thumbnails de alta conversão para YouTube com Photoshop, Illustrator e Blender 3D.">
+    <meta name="theme-color" content="#0b0b0d">
+
+    <!-- Open Graph / Discord / WhatsApp Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PEU — Designer de Thumbnails para YouTube">
+    <meta property="og:description"
+        content="Thumbnails feitas para aumentar o CTR do seu canal. Composição em Photoshop, Illustrator e Blender 3D.">
+    <meta property="og:image" content="profile_avatar.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PEU — Designer de Thumbnails para YouTube">
+    <meta name="twitter:description"
+        content="Thumbnails feitas para aumentar o CTR do seu canal. Composição em Photoshop, Illustrator e Blender 3D.">
+    <meta name="twitter:image" content="profile_avatar.png">
+
+    <!-- Favicon SVG -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ccircle cx='10' cy='16' r='3.5' fill='%23dc2626'/%3E%3Ctext x='16' y='21' font-family='system-ui,sans-serif' font-size='15' font-weight='700' fill='%23ffffff'%3EP%3C/text%3E%3C/svg%3E">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' };
+    </script>
+
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Theme Init (avoid flash) -->
     <script>
-        if (localStorage.getItem('theme') === 'dark') {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
+        (function () {
+            const saved = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (!saved && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
     </script>
-    <style>
-        :root {
-            --font-head: 'Space Grotesk', sans-serif;
-            --font-body: 'Plus Jakarta Sans', sans-serif;
-        }
 
-        * { font-family: var(--font-body); }
-        h1, h2, h3, .font-head { font-family: var(--font-head); }
-
-        /* ---- GRID PATTERN BACKGROUND (LIGHT MODE) ---- */
-        body {
-            background-color: #fafafa;
-            background-image: 
-                linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
-            background-size: 36px 36px;
-            color: #09090b;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
-        /* ---- GRID PATTERN BACKGROUND (DARK MODE) ---- */
-        html.dark body {
-            background-color: #09090b;
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-            color: #f4f4f5;
-        }
-
-        html.dark #main-header {
-            background-color: rgba(9, 9, 11, 0.85);
-            border-color: rgba(39, 39, 42, 0.8);
-        }
-
-        html.dark .text-zinc-950,
-        html.dark .text-zinc-900 {
-            color: #ffffff !important;
-        }
-
-        html.dark .text-zinc-700,
-        html.dark .text-zinc-600 {
-            color: #a1a1aa !important;
-        }
-
-        html.dark .text-zinc-500 {
-            color: #71717a !important;
-        }
-
-        html.dark .bg-white {
-            background-color: #121215 !important;
-        }
-
-        html.dark .border-zinc-200 {
-            border-color: #27272a !important;
-        }
-
-        html.dark .border-zinc-300 {
-            border-color: #3f3f46 !important;
-        }
-
-        html.dark .bg-zinc-50 {
-            background-color: #09090b !important;
-        }
-
-        html.dark .bg-zinc-100 {
-            background-color: #18181b !important;
-        }
-
-        html.dark .skill-chip {
-            background-color: #1c1c20 !important;
-            border-color: #27272a !important;
-            color: #f4f4f5 !important;
-        }
-
-        html.dark .bg-red-50 {
-            background-color: rgba(220, 38, 38, 0.1) !important;
-        }
-
-        html.dark .border-red-200 {
-            border-color: rgba(220, 38, 38, 0.25) !important;
-        }
-
-        html.dark #admin-modal > div {
-            background-color: #121215 !important;
-            border-color: #27272a !important;
-            color: #f4f4f5 !important;
-        }
-
-        html.dark input, html.dark select {
-            background-color: #09090b !important;
-            border-color: #27272a !important;
-            color: #ffffff !important;
-        }
-
-        html.dark ::-webkit-scrollbar-track { background: #09090b; }
-        html.dark ::-webkit-scrollbar-thumb { background: #27272a; }
-        html.dark ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
-
-        /* ---- SCROLL PROGRESS BAR ---- */
-        #scroll-progress {
-            position: fixed; top: 0; left: 0; height: 3px; width: 0%;
-            background: #dc2626;
-            z-index: 9999; transition: width 0.1s linear;
-        }
-
-        /* ---- CUSTOM CURSOR ---- */
-        #cursor-outer {
-            position: fixed; width: 36px; height: 36px;
-            border: 2px solid rgba(220, 38, 38, 0.4);
-            border-radius: 50%; pointer-events: none;
-            transform: translate(-50%, -50%);
-            transition: transform 0.12s ease, width 0.2s, height 0.2s, border-color 0.2s;
-            z-index: 9998; mix-blend-mode: normal;
-        }
-        #cursor-dot {
-            position: fixed; width: 8px; height: 8px;
-            background: #dc2626; border-radius: 50%;
-            pointer-events: none; transform: translate(-50%, -50%);
-            z-index: 9999; transition: transform 0.05s ease;
-        }
-        body:hover #cursor-outer { opacity: 1; }
-
-        /* ---- ANIMATIONS ---- */
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
-        }
-        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
-        .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
-        .animate-fade-in-slow { animation: fadeIn 0.45s ease-out forwards; }
-        .animate-float { animation: float 3s ease-in-out infinite; }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #f4f4f5; }
-        ::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #a1a1aa; }
-
-        /* ---- HERO CANVAS ---- */
-        #hero-canvas {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100% !important;
-            height: 100% !important;
-            pointer-events: none; z-index: 0;
-        }
-
-        /* ---- TYPEWRITER ---- */
-        .typewriter-cursor {
-            display: inline-block;
-            width: 3px; height: 1.1em;
-            background: #dc2626;
-            margin-left: 4px;
-            vertical-align: text-bottom;
-            animation: blink 0.8s step-end infinite;
-        }
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-
-        /* ---- SECTION SCROLL ANIMATIONS ---- */
-        .scroll-reveal {
-            opacity: 0;
-            transform: translateY(35px);
-            transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
-        }
-        .scroll-reveal.revealed {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* ---- CTA ANIMATIONS ---- */
-        .cta-animate-container {
-            opacity: 0;
-            transform: translateY(40px) scale(0.98);
-            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .cta-animate-container.animated {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-        .cta-avatar-anim {
-            transform: scale(0.6) rotate(-15deg);
-            opacity: 0;
-            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
-        }
-        .cta-animate-container.animated .cta-avatar-anim {
-            transform: scale(1) rotate(0deg);
-            opacity: 1;
-        }
-        .cta-text-anim {
-            transform: translateY(20px);
-            opacity: 0;
-            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .cta-animate-container.animated .cta-text-anim {
-            transform: translateY(0);
-            opacity: 1;
-        }
-        .cta-btn-anim {
-            transform: scale(0.8);
-            opacity: 0;
-            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s;
-        }
-        .cta-animate-container.animated .cta-btn-anim {
-            transform: scale(1);
-            opacity: 1;
-        }
-
-        /* ---- TOOLS ANIMATION ---- */
-        .tools-animate-container {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .tools-animate-container.animated {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* ---- TILT 3D ---- */
-        .tilt-card {
-            transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-            transform-style: preserve-3d;
-            will-change: transform;
-        }
-
-        /* ---- STATS ---- */
-        .stat-number {
-            color: inherit;
-        }
-
-        /* ---- NAV LINK ---- */
-        .nav-link {
-            position: relative;
-            color: #52525b;
-            transition: color 0.2s;
-            font-size: 0.875rem;
-            font-weight: 600;
-        }
-        html.dark .nav-link {
-            color: #a1a1aa;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -4px; left: 0;
-            width: 0; height: 2px;
-            background: #dc2626;
-            border-radius: 2px;
-            transition: width 0.3s ease;
-        }
-        .nav-link:hover { color: #09090b; }
-        html.dark .nav-link:hover { color: #ffffff; }
-        .nav-link:hover::after { width: 100%; }
-        .nav-link.active { color: #09090b; }
-        html.dark .nav-link.active { color: #ffffff; }
-        .nav-link.active::after { width: 100%; }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body class="min-h-screen bg-zinc-50 text-zinc-950 selection:bg-red-500/20 selection:text-red-600" style="cursor: none;">
 
-    <!-- SCROLL PROGRESS BAR -->
-    <div id="scroll-progress"></div>
-
-    <!-- CUSTOM CURSOR -->
-    <div id="cursor-outer"></div>
-    <div id="cursor-dot"></div>
+<body class="selection:bg-red-600/20 selection:text-red-600">
+    <!-- SCROLL PROGRESS -->
+    <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- HEADER -->
-    <header id="main-header" class="fixed top-0 w-full z-40 bg-white/85 backdrop-blur-md border-b border-zinc-200/80">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <div class="text-xl font-black tracking-tight text-zinc-950 font-head flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span> PEU
-            </div>
+    <header id="main-header" class="sticky top-0 z-40 w-full">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+            <a href="#top" class="flex items-center gap-2 font-head text-lg font-semibold tracking-tight text-primary">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>
+                <span>PEU</span>
+                <span class="hidden sm:inline-block font-mono-meta text-xs text-muted font-normal ml-1">16:9</span>
+            </a>
 
-            <!-- NAV LINKS -->
-            <nav class="hidden md:flex items-center gap-8">
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-6" aria-label="Navegação principal">
                 <a href="#gallery" class="nav-link" data-i18n="navWork">Trabalhos</a>
-                <a href="#tools" class="nav-link" data-i18n="navTools">Ferramentas</a>
-                <a href="#about" class="nav-link" data-i18n="navAbout">Sobre</a>
+                <a href="#process" class="nav-link" data-i18n="navProcess">Processo</a>
+                <a href="#testimonials" class="nav-link" data-i18n="navTestimonials">Avaliações</a>
+                <a href="#faq" class="nav-link" data-i18n="navFaq">FAQ</a>
+                <a href="#about" class="nav-link" data-i18n="navAbout">Contato</a>
             </nav>
-            
-            <div class="flex items-center gap-3">
-                <button id="btn-theme" class="flex items-center justify-center p-2 text-zinc-600 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white transition-colors rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700" title="Alternar tema claro / escuro">
-                    <i id="icon-theme" data-lucide="moon" class="w-4 h-4 text-zinc-700 dark:text-zinc-200"></i>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-2">
+                <button id="btn-theme" type="button" class="icon-btn" aria-label="Alternar tema" title="Alternar tema">
+                    <i id="icon-theme" data-lucide="moon" class="w-4 h-4"></i>
                 </button>
-                <button id="btn-lang" class="flex items-center gap-2 text-zinc-600 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white transition-colors text-xs font-bold px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">
-                    <i data-lucide="globe" class="w-4 h-4 text-red-600"></i>
+                <button id="btn-lang" type="button"
+                    class="h-9 px-3 rounded-lg surface-card flex items-center gap-1.5 text-xs font-medium text-secondary hover:text-primary transition-colors cursor-pointer"
+                    aria-label="Alternar idioma">
+                    <i data-lucide="globe" class="w-4 h-4"></i>
                     <span id="lang-display">PT</span>
                 </button>
-                <button id="btn-admin-toggle" class="text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-transparent hover:border-zinc-200 dark:hover:border-zinc-700">
+                <button id="btn-admin-toggle" type="button" class="icon-btn" aria-label="Painel administrativo"
+                    title="Painel administrativo">
                     <i id="icon-lock" data-lucide="lock" class="w-4 h-4"></i>
                 </button>
+                <button id="btn-mobile-menu" type="button" class="icon-btn md:hidden" aria-label="Abrir menu"
+                    aria-expanded="false" aria-controls="mobile-menu">
+                    <i id="icon-mobile-menu" data-lucide="menu" class="w-4 h-4"></i>
+                </button>
             </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-hairline px-6 py-4 surface-card">
+            <nav class="flex flex-col gap-1" aria-label="Navegação mobile">
+                <a href="#gallery"
+                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5"
+                    data-i18n="navWork">Trabalhos</a>
+                <a href="#process"
+                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5"
+                    data-i18n="navProcess">Processo</a>
+                <a href="#testimonials"
+                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5"
+                    data-i18n="navTestimonials">Avaliações</a>
+                <a href="#faq"
+                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5"
+                    data-i18n="navFaq">FAQ</a>
+                <a href="#about"
+                    class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/5"
+                    data-i18n="navAbout">Contato</a>
+            </nav>
         </div>
     </header>
 
     <!-- HERO SECTION -->
-    <main class="relative w-full overflow-hidden min-h-[92vh] flex flex-col justify-center items-center">
-        <canvas id="hero-canvas"></canvas>
+    <main id="top" class="max-w-6xl mx-auto px-6 pt-14 pb-20 md:pt-20 md:pb-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center animate-enter">
+            <!-- Left Column: Editorial Copy -->
+            <div class="lg:col-span-6 flex flex-col items-start text-left">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg surface-card text-xs font-medium text-secondary mb-6">
+                    <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                    <span data-i18n="freelance">Disponível para novos projetos</span>
+                </div>
 
-        <div class="relative z-10 w-full max-w-7xl mx-auto pt-32 pb-16 px-6 flex flex-col items-center text-center">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-zinc-200 text-xs font-semibold text-zinc-700 mb-8 animate-fade-in-up shadow-sm">
-                <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
-                <span data-i18n="freelance">Available for freelance</span>
+                <h1 data-i18n="heroTitle"
+                    class="font-head text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold tracking-tight leading-[1.08] text-primary mb-5">
+                    Thumbnails desenhadas para gerar cliques
+                </h1>
+
+                <p data-i18n="heroSub" class="text-base sm:text-lg text-secondary leading-relaxed max-w-xl mb-8">
+                    Composição em Photoshop, vetores no Illustrator e cenários no Blender 3D pensados para destacar seus
+                    vídeos no feed do YouTube e elevar o CTR.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 mb-10">
+                    <a href="#gallery" class="btn-primary">
+                        <span data-i18n="viewWork">Ver trabalhos</span>
+                        <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#about" class="btn-secondary">
+                        <span data-i18n="contactBtn">Solicitar orçamento</span>
+                    </a>
+                </div>
+
+                <!-- Quiet Inline Metrics -->
+                <div class="w-full pt-6 border-t border-hairline grid grid-cols-3 gap-4 sm:gap-6">
+                    <div>
+                        <div class="font-head text-2xl sm:text-3xl font-semibold text-primary tabular-nums"
+                            id="stat-thumbs">50+</div>
+                        <div class="text-xs text-muted mt-1" data-i18n="stat1">Thumbnails entregues</div>
+                    </div>
+                    <div>
+                        <div class="font-head text-2xl sm:text-3xl font-semibold text-primary tabular-nums"
+                            id="stat-clients">20+</div>
+                        <div class="text-xs text-muted mt-1" data-i18n="stat2">Canais atendidos</div>
+                    </div>
+                    <div>
+                        <div class="font-head text-2xl sm:text-3xl font-semibold text-primary tabular-nums"
+                            id="stat-years">3+</div>
+                        <div class="text-xs text-muted mt-1" data-i18n="stat3">Anos de experiência</div>
+                    </div>
+                </div>
             </div>
-            
-            <h1 data-i18n="heroTitle" class="text-5xl md:text-7xl font-black tracking-tight mb-6 text-zinc-950 leading-tight font-head">
-                Design que conta <span class="text-red-600">histórias.</span>
-            </h1>
-            
-            <p class="text-lg md:text-xl text-zinc-600 mb-4 max-w-2xl min-h-[2em] font-medium">
-                <span id="typewriter-text"></span><span class="typewriter-cursor"></span>
-            </p>
 
-            <div class="flex flex-col sm:flex-row gap-4 mt-8 animate-fade-in-up" style="animation-delay:0.4s">
-                <a href="#gallery" data-i18n="viewWork" class="px-8 py-4 bg-red-600 hover:bg-red-700 text-white rounded-full font-bold tracking-wide hover:scale-105 transition-all duration-300 shadow-sm">
-                    Ver Trabalhos
-                </a>
-                <a href="#about" data-i18n="contactBtn" class="px-8 py-4 bg-zinc-950 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-950 rounded-full font-bold tracking-wide hover:scale-105 transition-all duration-300 shadow-sm">
-                    Entrar em Contato
-                </a>
+            <!-- Right Column: Interactive YouTube Frame Preview -->
+            <div class="lg:col-span-6">
+                <div class="frame-marks surface-card rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2 text-xs text-muted font-mono-meta">
+                            <span>1280×720</span>
+                            <span>·</span>
+                            <span data-i18n="heroPreviewLabel">Prévia no feed</span>
+                        </div>
+                        <button id="btn-hero-sim" type="button"
+                            class="text-xs font-medium text-accent hover:underline flex items-center gap-1 cursor-pointer">
+                            <span data-i18n="openYtSim">Simular no YouTube</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <!-- YouTube Video Card Mockup -->
+                    <div id="hero-preview-card" class="group cursor-pointer">
+                        <div
+                            class="relative aspect-video rounded-xl overflow-hidden bg-zinc-900 border border-hairline">
+                            <img id="hero-preview-img" src="" alt="Thumbnail em destaque"
+                                class="w-full h-full object-cover hidden">
+                            <!-- Default clean studio fallback if gallery still loading or empty -->
+                            <div id="hero-preview-fallback"
+                                class="w-full h-full flex flex-col justify-between p-5 bg-zinc-950 text-white">
+                                <div class="flex items-center justify-between">
+                                    <span
+                                        class="font-mono-meta text-[11px] px-2 py-0.5 rounded bg-white/10 text-zinc-200">16:9
+                                        · HD</span>
+                                    <span
+                                        class="font-mono-meta text-[11px] px-2 py-0.5 rounded bg-red-600 text-white">CTR
+                                        +11.4%</span>
+                                </div>
+                                <div>
+                                    <div
+                                        class="font-head text-2xl sm:text-3xl font-semibold tracking-tight leading-tight max-w-xs">
+                                        Composição de alto contraste
+                                    </div>
+                                    <div class="text-xs text-zinc-400 mt-2 font-mono-meta">Photoshop · Illustrator ·
+                                        Blender 3D</div>
+                                </div>
+                            </div>
+                            <span
+                                class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/85 text-white font-mono-meta text-[11px] font-medium">14:28</span>
+                        </div>
+
+                        <div class="flex items-start gap-3 mt-3.5">
+                            <img src="profile_avatar.png" alt="PEU"
+                                class="w-9 h-9 rounded-full object-cover border border-hairline shrink-0">
+                            <div class="min-w-0 flex-1">
+                                <div id="hero-preview-title"
+                                    class="text-sm font-semibold text-primary leading-snug line-clamp-2">
+                                    Destaque mais recente do portfólio
+                                </div>
+                                <div class="text-xs text-muted mt-1 flex items-center gap-1.5 font-mono-meta">
+                                    <span id="hero-preview-cat">PEU Studio</span>
+                                    <span>·</span>
+                                    <span data-i18n="heroPreviewMeta">Clique para testar no feed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
-
-        <!-- Scroll indicator -->
-        <div class="absolute bottom-8 left-0 right-0 mx-auto flex flex-col items-center justify-center gap-2 text-zinc-400 animate-float z-10 font-semibold text-center pointer-events-none">
-            <span class="text-xs tracking-widest uppercase" data-i18n="scrollDown">Scroll</span>
-            <i data-lucide="chevron-down" class="w-5 h-5 text-red-600"></i>
         </div>
     </main>
 
-    <!-- FILTERS SECTION -->
-    <section id="filters-container" class="px-6 pb-8 max-w-7xl mx-auto flex flex-wrap justify-center gap-3">
-        <!-- Filtros serão injetados via JS -->
-    </section>
-
     <!-- GALLERY SECTION -->
-    <section id="gallery" class="px-6 pb-32 max-w-7xl mx-auto min-h-[400px]">
-        <div id="gallery-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Thumbnails serão injetadas via JS -->
+    <section id="gallery" class="max-w-6xl mx-auto px-6 py-16 md:py-24 border-t border-hairline">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div>
+                <h2 data-i18n="galleryTitle"
+                    class="font-head text-2xl sm:text-3xl font-semibold tracking-tight text-primary">
+                    Trabalhos selecionados
+                </h2>
+                <p data-i18n="gallerySub" class="text-sm text-secondary mt-1.5">
+                    Clique em qualquer arte para abrir em tela cheia ou simular no feed do YouTube.
+                </p>
+            </div>
+            <div class="font-mono-meta text-xs text-muted" id="gallery-count">0 projetos</div>
         </div>
 
-        <!-- SEE MORE / VER TODAS BUTTON CONTAINER -->
-        <div id="see-more-container" class="hidden mt-12 flex justify-center">
-            <button id="btn-see-more" class="px-8 py-3.5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white rounded-full font-bold hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:border-red-600 dark:hover:border-red-600 transition-all duration-300 shadow-sm flex items-center gap-2 group">
+        <!-- Filters -->
+        <div id="filters-container" class="flex flex-wrap items-center gap-2 mb-8">
+            <!-- Injected via JS -->
+        </div>
+
+        <!-- Gallery Grid -->
+        <div id="gallery-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Injected via JS -->
+        </div>
+
+        <!-- See More -->
+        <div id="see-more-container" class="hidden mt-10 flex justify-center">
+            <button id="btn-see-more" type="button" class="btn-secondary">
                 <span data-i18n="seeMore">Ver todas as thumbnails</span>
-                <i data-lucide="chevron-down" class="w-4 h-4 text-red-600 group-hover:translate-y-1 transition-transform"></i>
+                <i data-lucide="chevron-down" class="w-4 h-4"></i>
             </button>
         </div>
 
-        <div id="gallery-loading" class="flex flex-col items-center justify-center py-32 text-zinc-400 opacity-0 animate-fade-in-slow">
-            <div class="mb-4 h-14 w-14 rounded-full border-4 border-red-600 border-t-transparent animate-spin"></div>
-            <p data-i18n="loadingGallery" class="text-sm font-medium">Carregando thumbnails...</p>
+        <!-- Loading State -->
+        <div id="gallery-loading" class="flex flex-col items-center justify-center py-24 text-muted">
+            <div class="mb-3 h-8 w-8 rounded-full border-2 border-red-600 border-t-transparent animate-spin"></div>
+            <p data-i18n="loadingGallery" class="text-sm">Carregando thumbnails...</p>
         </div>
-        <div id="empty-gallery" class="hidden flex flex-col items-center justify-center py-20 text-zinc-400 border border-dashed border-zinc-300 bg-white rounded-2xl opacity-0">
-            <i data-lucide="image" class="w-12 h-12 mb-4 text-zinc-300"></i>
-            <p data-i18n="emptyGallery" class="font-medium">Nenhuma thumbnail adicionada ainda.</p>
+
+        <!-- Empty State -->
+        <div id="empty-gallery"
+            class="hidden flex-col items-center justify-center py-20 text-muted border border-dashed border-hairline rounded-2xl surface-card">
+            <i data-lucide="image" class="w-8 h-8 mb-3 text-muted"></i>
+            <p data-i18n="emptyGallery" class="text-sm">Nenhuma thumbnail adicionada ainda.</p>
         </div>
     </section>
 
-    <!-- STATS SECTION -->
-    <section id="stats" class="px-6 pb-24 max-w-5xl mx-auto">
-        <div class="scroll-reveal grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div class="rounded-2xl bg-white border border-zinc-200 p-6 text-center hover:border-red-600/40 transition-all duration-300 shadow-sm">
-                <div class="stat-number text-4xl font-black mb-1 font-head text-zinc-950" data-target="50" data-suffix="+">0+</div>
-                <div class="text-zinc-500 text-sm font-medium" data-i18n="stat1">Thumbnails criadas</div>
-            </div>
-            <div class="rounded-2xl bg-white border border-zinc-200 p-6 text-center hover:border-red-600/40 transition-all duration-300 shadow-sm">
-                <div class="stat-number text-4xl font-black mb-1 font-head text-zinc-950" data-target="20" data-suffix="+">0+</div>
-                <div class="text-zinc-500 text-sm font-medium" data-i18n="stat2">Clientes atendidos</div>
-            </div>
-            <div class="rounded-2xl bg-white border border-zinc-200 p-6 text-center hover:border-red-600/40 transition-all duration-300 shadow-sm">
-                <div class="stat-number text-4xl font-black mb-1 font-head text-zinc-950" data-target="3" data-suffix="+">0+</div>
-                <div class="text-zinc-500 text-sm font-medium" data-i18n="stat3">Anos de experiência</div>
-            </div>
-            <div class="rounded-2xl bg-white border border-zinc-200 p-6 text-center hover:border-red-600/40 transition-all duration-300 shadow-sm">
-                <div class="stat-number text-4xl font-black mb-1 font-head text-zinc-950" data-target="100" data-suffix="%">0%</div>
-                <div class="text-zinc-500 text-sm font-medium" data-i18n="stat4">Satisfação garantida</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- TOOLS SECTION -->
-    <section id="tools" class="px-6 pb-32 max-w-7xl mx-auto text-center">
-        <div class="tools-animate-container max-w-5xl mx-auto">
-            <h2 data-i18n="toolsTitle" class="text-3xl font-bold tracking-tight mb-12 text-zinc-950 font-head">
-                Ferramentas que utilizo
+    <!-- PROCESS & TOOLS SECTION -->
+    <section id="process" class="max-w-6xl mx-auto px-6 py-16 md:py-24 border-t border-hairline">
+        <div class="mb-12">
+            <h2 data-i18n="processTitle"
+                class="font-head text-2xl sm:text-3xl font-semibold tracking-tight text-primary">
+                Como funciona o processo
             </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
-                <!-- Photoshop Card -->
-                <div class="tilt-card group relative rounded-2xl bg-white border border-zinc-200 p-6 flex flex-col items-center justify-center gap-4 hover:border-zinc-400 shadow-sm cursor-none">
-                    <div class="w-16 h-16 rounded-xl bg-[#001c33] border-2 border-[#00c8ff] flex items-center justify-center select-none group-hover:scale-110 transition-transform duration-300">
-                        <span class="text-[#00c8ff] text-2xl font-black font-sans">Ps</span>
+            <p data-i18n="processSub" class="text-sm text-secondary mt-1.5 max-w-xl">
+                Fluxo direto para entregar sua thumbnail no prazo do seu calendário de publicação.
+            </p>
+        </div>
+
+        <!-- 3 Steps -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+            <div class="surface-card rounded-2xl p-6">
+                <div class="font-mono-meta text-xs text-accent mb-3">01</div>
+                <h3 data-i18n="step1Title" class="font-head text-lg font-semibold text-primary mb-2">Briefing e gancho
+                </h3>
+                <p data-i18n="step1Desc" class="text-sm text-secondary leading-relaxed">
+                    Você envia o tema do vídeo, o título planejado e referências. Definimos juntos o conceito visual que
+                    gera mais curiosidade.
+                </p>
+            </div>
+            <div class="surface-card rounded-2xl p-6">
+                <div class="font-mono-meta text-xs text-accent mb-3">02</div>
+                <h3 data-i18n="step2Title" class="font-head text-lg font-semibold text-primary mb-2">Composição e 3D
+                </h3>
+                <p data-i18n="step2Desc" class="text-sm text-secondary leading-relaxed">
+                    Monto a cena combinando manipulação fotográfica, elementos vetoriais e iluminação 3D focada em
+                    legibilidade no feed.
+                </p>
+            </div>
+            <div class="surface-card rounded-2xl p-6">
+                <div class="font-mono-meta text-xs text-accent mb-3">03</div>
+                <h3 data-i18n="step3Title" class="font-head text-lg font-semibold text-primary mb-2">Entrega e ajustes
+                </h3>
+                <p data-i18n="step3Desc" class="text-sm text-secondary leading-relaxed">
+                    Você recebe a arte em alta resolução (1280×720) pronta para subir no YouTube, com revisões inclusas
+                    até ficar ideal.
+                </p>
+            </div>
+        </div>
+
+        <!-- Tools Strip -->
+        <div class="surface-card rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                <h3 data-i18n="toolsTitle" class="font-head text-lg font-semibold text-primary">Ferramentas principais
+                </h3>
+                <span class="font-mono-meta text-xs text-muted">Workflow 2D + 3D</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="flex items-start gap-4">
+                    <div
+                        class="w-11 h-11 rounded-xl bg-[#001e36] border border-[#31a8ff]/40 flex items-center justify-center shrink-0">
+                        <span class="text-[#31a8ff] text-base font-semibold font-head">Ps</span>
                     </div>
                     <div>
-                        <h3 class="font-bold text-lg text-zinc-950 font-head">Photoshop</h3>
-                        <p data-i18n="toolsPsDesc" class="text-xs text-zinc-500 mt-1 font-medium">Manipulação e composição de imagens de alto impacto</p>
+                        <div class="font-head font-semibold text-sm text-primary">Adobe Photoshop</div>
+                        <p data-i18n="toolsPsDesc" class="text-xs text-secondary mt-1 leading-relaxed">Manipulação,
+                            recortes, color grading e composição final.</p>
                     </div>
                 </div>
-
-                <!-- Illustrator Card -->
-                <div class="tilt-card group relative rounded-2xl bg-white border border-zinc-200 p-6 flex flex-col items-center justify-center gap-4 hover:border-zinc-400 shadow-sm cursor-none">
-                    <div class="w-16 h-16 rounded-xl bg-[#261300] border-2 border-[#ff9a00] flex items-center justify-center select-none group-hover:scale-110 transition-transform duration-300">
-                        <span class="text-[#ff9a00] text-2xl font-black font-sans">Ai</span>
+                <div class="flex items-start gap-4">
+                    <div
+                        class="w-11 h-11 rounded-xl bg-[#330000] border border-[#ff9a00]/40 flex items-center justify-center shrink-0">
+                        <span class="text-[#ff9a00] text-base font-semibold font-head">Ai</span>
                     </div>
                     <div>
-                        <h3 class="font-bold text-lg text-zinc-950 font-head">Illustrator</h3>
-                        <p data-i18n="toolsAiDesc" class="text-xs text-zinc-500 mt-1 font-medium">Criação de vetores, formas e elementos gráficos</p>
+                        <div class="font-head font-semibold text-sm text-primary">Adobe Illustrator</div>
+                        <p data-i18n="toolsAiDesc" class="text-xs text-secondary mt-1 leading-relaxed">Vetores,
+                            tipografia customizada e elementos gráficos limpos.</p>
                     </div>
                 </div>
-
-                <!-- Blender Card -->
-                <div class="tilt-card group relative rounded-2xl bg-white border border-zinc-200 p-6 flex flex-col items-center justify-center gap-4 hover:border-zinc-400 shadow-sm cursor-none">
-                    <div class="w-16 h-16 rounded-xl bg-[#2b1b0f] border-2 border-[#ea7600] flex items-center justify-center select-none p-2 group-hover:scale-110 transition-transform duration-300">
-                        <svg viewBox="0 0 256 256" class="w-full h-full fill-[#ea7600]">
-                            <path d="M78.4107749,134.179185 C78.4694744,137.520542 79.5350962,144.01361 81.133529,149.084344 C84.4929469,159.817323 90.1913143,169.746571 98.1202631,178.497312 C106.256918,187.491883 116.276472,194.716438 127.849305,199.845871 C140.013649,205.23268 153.193946,207.978011 166.884477,207.955572 C180.552431,207.937373 193.732728,205.137858 205.897072,199.710411 C217.469906,194.531308 227.480429,187.275146 235.603538,178.27606 C243.527971,169.489196 249.217308,159.541887 252.585757,148.808908 C254.279012,143.385977 255.349149,137.881769 255.778107,132.3595 C256.198034,126.918508 256.021935,121.468484 255.249811,116.022976 C253.741685,105.411912 250.070708,95.4555722 244.417494,86.3797254 C239.247423,78.0398801 232.582771,70.7385646 224.658338,64.5931778 L224.676399,64.5796318 L144.705094,3.1754327 C144.632849,3.12124854 144.574149,3.06254903 144.497388,3.01288022 C139.250556,-1.01480899 130.427568,-1.00126295 124.656955,3.03545695 C118.823127,7.11733032 118.154856,13.8677736 123.347505,18.1257455 L123.324928,18.1483222 L156.679794,45.2720095 L55.0167639,45.3803778 L54.8813035,45.3803778 C46.4782434,45.3894085 38.4002883,50.9026468 36.8018556,57.8698267 C35.1582694,64.9679516 40.8656676,70.8559636 49.6028633,70.887571 L49.5893173,70.9191785 L101.118453,70.8198408 L9.16793408,141.399224 C9.05053507,141.485016 8.92410536,141.575323 8.81573704,141.661114 C0.14175613,148.303189 -2.66227414,159.347727 2.80129531,166.337484 C8.34614099,173.444639 20.1357111,173.458186 28.8999989,166.378122 L79.0835616,125.306529 C79.0835616,125.306529 78.3520754,130.851375 78.4107749,134.179185 Z M207.36456,152.74629 C197.024416,163.280594 182.548215,169.254398 166.884477,169.286098 C151.198163,169.313097 136.721962,163.393478 126.381818,152.877235 C121.329145,147.752317 117.61753,141.855274 115.328249,135.574427 C113.084122,129.401948 112.21266,122.85018 112.790624,116.239713 C113.336981,109.778252 115.260519,103.614804 118.330955,98.0383504 C121.347206,92.5567196 125.501325,87.6033843 130.630759,83.4131426 C140.681921,75.2223038 153.478413,70.7882334 166.8619,70.7701166 C180.258934,70.7521106 193.046396,75.1455429 203.106588,83.3092897 C208.226991,87.48147 212.376595,92.4167439 215.392846,97.889344 C218.476828,103.461282 220.38682,109.602153 220.955753,116.081676 C221.524687,122.683112 220.653225,129.22585 218.409098,135.402844 C216.115302,141.701753 212.417233,147.598795 207.36456,152.74629 Z"/>
+                <div class="flex items-start gap-4">
+                    <div
+                        class="w-11 h-11 rounded-xl bg-[#2b1708] border border-[#ea7600]/40 flex items-center justify-center shrink-0 p-2">
+                        <svg viewBox="0 0 256 256" class="w-full h-full fill-[#ea7600]" aria-hidden="true">
+                            <path
+                                d="M78.41,134.18 C78.47,137.52 79.54,144.01 81.13,149.08 C84.49,159.82 90.19,169.75 98.12,178.50 C106.26,187.49 116.28,194.72 127.85,199.85 C140.01,205.23 153.19,207.98 166.88,207.96 C180.55,207.94 193.73,205.14 205.90,199.71 C217.47,194.53 227.48,187.28 235.60,178.28 C243.53,169.49 249.22,159.54 252.59,148.81 C254.28,143.39 255.35,137.88 255.78,132.36 C256.20,126.92 256.02,121.47 255.25,116.02 C253.74,105.41 250.07,95.46 244.42,86.38 C239.25,78.04 232.58,70.74 224.66,64.59 L144.71,3.18 C139.25,-1.01 130.43,-1.00 124.66,3.04 C118.82,7.12 118.15,13.87 123.35,18.13 L156.68,45.27 L55.02,45.38 C46.48,45.39 38.40,50.90 36.80,57.87 C35.16,64.97 40.87,70.86 49.60,70.89 L101.12,70.82 L9.17,141.40 C0.14,148.30 -2.66,159.35 2.80,166.34 C8.35,173.44 20.14,173.46 28.90,166.38 L79.08,125.31 C79.08,125.31 78.35,130.85 78.41,134.18 Z M207.36,152.75 C197.02,163.28 182.55,169.25 166.88,169.29 C151.20,169.31 136.72,163.39 126.38,152.88 C115.33,141.86 112.21,122.85 112.79,116.24 C113.34,109.78 115.26,103.61 118.33,98.04 C121.35,92.56 125.50,87.60 130.63,83.41 C140.68,75.22 153.48,70.79 166.86,70.77 C180.26,70.75 193.05,75.15 203.11,83.31 C212.38,92.42 220.39,109.60 220.96,116.08 C221.52,122.68 220.65,129.23 218.41,135.40 C216.12,141.70 212.42,147.60 207.36,152.75 Z" />
                         </svg>
                     </div>
                     <div>
-                        <h3 class="font-bold text-lg text-zinc-950 font-head">Blender 3D</h3>
-                        <p data-i18n="toolsBlenderDesc" class="text-xs text-zinc-500 mt-1 font-medium">Modelagem 3D, iluminação e renderização para assets</p>
+                        <div class="font-head font-semibold text-sm text-primary">Blender 3D</div>
+                        <p data-i18n="toolsBlenderDesc" class="text-xs text-secondary mt-1 leading-relaxed">Modelagem,
+                            cenários, iluminação realista e renderização de assets.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ABOUT & CONTACT SECTION (MERGED) -->
-    <section id="about" class="px-6 pb-32 max-w-5xl mx-auto">
-        <div class="cta-animate-container relative rounded-3xl overflow-hidden bg-white border border-zinc-200 p-8 md:p-12 flex flex-col md:flex-row items-center gap-10 md:gap-16 shadow-sm">
-            <!-- Photo -->
-            <div class="cta-avatar-anim relative w-40 h-40 md:w-52 md:h-52 rounded-2xl overflow-hidden border border-zinc-300 bg-zinc-100 shrink-0 group shadow-md">
-                <img src="profile_avatar.png" alt="PEU" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials" class="max-w-6xl mx-auto px-6 py-16 md:py-24 border-t border-hairline">
+        <div class="mb-10">
+            <h2 data-i18n="testimonialsTitle"
+                class="font-head text-2xl sm:text-3xl font-semibold tracking-tight text-primary">
+                O que criadores dizem
+            </h2>
+            <p data-i18n="testimonialsSub" class="text-sm text-secondary mt-1.5">
+                Feedback de canais que confiam suas thumbnails ao meu trabalho.
+            </p>
+        </div>
+
+        <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Injected via JS from PORTFOLIO_CONFIG -->
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="max-w-6xl mx-auto px-6 py-16 md:py-24 border-t border-hairline">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div class="lg:col-span-4">
+                <h2 data-i18n="faqTitle"
+                    class="font-head text-2xl sm:text-3xl font-semibold tracking-tight text-primary">
+                    Perguntas frequentes
+                </h2>
+                <p data-i18n="faqSub" class="text-sm text-secondary mt-2 leading-relaxed">
+                    Dúvidas comuns sobre prazos, revisões e como pedir sua primeira thumbnail.
+                </p>
+            </div>
+            <div id="faq-list" class="lg:col-span-8 border-t border-hairline">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT & CONTACT SECTION -->
+    <section id="about" class="max-w-6xl mx-auto px-6 py-16 md:py-24 border-t border-hairline">
+        <div class="surface-card rounded-2xl p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
+            <div class="md:col-span-4 flex flex-col items-center md:items-start">
+                <div
+                    class="w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden border border-hairline surface-subtle">
+                    <img src="profile_avatar.png" alt="PEU" class="w-full h-full object-cover" loading="lazy">
+                </div>
+                <div class="mt-4 flex flex-wrap gap-2 justify-center md:justify-start">
+                    <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md surface-subtle text-xs text-secondary">
+                        <i data-lucide="image" class="w-3.5 h-3.5 text-muted"></i>
+                        <span>Thumbnails</span>
+                    </span>
+                    <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md surface-subtle text-xs text-secondary">
+                        <i data-lucide="layers" class="w-3.5 h-3.5 text-muted"></i>
+                        <span>Photo Manipulation</span>
+                    </span>
+                    <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md surface-subtle text-xs text-secondary">
+                        <i data-lucide="box" class="w-3.5 h-3.5 text-muted"></i>
+                        <span>Blender 3D</span>
+                    </span>
+                </div>
             </div>
 
-            <!-- Text & CTA -->
-            <div class="flex-1 text-center md:text-left relative z-10 flex flex-col gap-6">
+            <div class="md:col-span-8 flex flex-col gap-5 text-center md:text-left">
                 <div>
-                    <span class="cta-text-anim inline-block px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-600 text-xs font-bold tracking-wider uppercase mb-4" data-i18n="aboutBadge">Sobre mim</span>
-                    <h2 data-i18n="aboutTitle" class="cta-text-anim text-3xl md:text-4xl font-black tracking-tight mb-4 text-zinc-950 font-head">Olá, eu sou o PEU 👋</h2>
-                    <p data-i18n="aboutText" class="cta-text-anim text-zinc-600 leading-relaxed max-w-2xl font-medium">
-                        Sou designer especializado em thumbnails de alta conversão para conteúdos digitais. Combino técnicas de Photoshop, Illustrator e Blender 3D para criar artes que chamam a atenção e aumentam o CTR dos seus vídeos.
+                    <span class="font-mono-meta text-xs text-accent block mb-2" data-i18n="aboutBadge">Sobre e
+                        contato</span>
+                    <h2 data-i18n="aboutTitle"
+                        class="font-head text-2xl sm:text-3xl font-semibold tracking-tight text-primary mb-3">
+                        Vamos elevar o CTR do seu canal
+                    </h2>
+                    <p data-i18n="aboutText" class="text-sm sm:text-base text-secondary leading-relaxed max-w-2xl">
+                        Sou o PEU, designer especializado em thumbnails para criadores de conteúdo. Combino Photoshop,
+                        Illustrator e Blender 3D para transformar ideias de vídeo em capas claras, memoráveis e
+                        competitivas no feed.
                     </p>
                 </div>
-                
-                <!-- Skill Chips -->
-                <div class="cta-text-anim flex flex-wrap justify-center md:justify-start gap-2">
-                    <span class="skill-chip px-3.5 py-1.5 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-800 text-xs font-semibold">🎨 Thumbnail Design</span>
-                    <span class="skill-chip px-3.5 py-1.5 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-800 text-xs font-semibold">🖼️ Photo Manipulation</span>
-                    <span class="skill-chip px-3.5 py-1.5 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-800 text-xs font-semibold">📐 Vector Art</span>
-                    <span class="skill-chip px-3.5 py-1.5 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-800 text-xs font-semibold">🧊 3D Modeling</span>
-                    <span class="skill-chip px-3.5 py-1.5 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-800 text-xs font-semibold">🚀 CTR Boost</span>
-                </div>
 
-                <!-- CTA Divider & Contact info -->
-                <div class="cta-text-anim border-t border-zinc-200 pt-6 flex flex-col gap-4">
-                    <div>
-                        <h3 data-i18n="ctaTitle" class="text-xl font-bold tracking-tight text-zinc-950 font-head mb-2">
-                            Vamos criar algo incrível juntos?
-                        </h3>
-                        <p data-i18n="ctaDescription" class="text-zinc-600 text-sm max-w-xl leading-relaxed font-medium">
-                            Precisa de thumbnails profissionais que chamam a atenção do seu público e aumentam o seu CTR? Entre em contato agora e vamos discutir o seu projeto!
-                        </p>
-                    </div>
-                    <div class="cta-btn-anim flex justify-center md:justify-start">
-                        <button id="btn-copy-discord" class="inline-flex items-center gap-2 px-7 py-3.5 bg-red-600 hover:bg-red-700 text-white rounded-full font-bold hover:scale-105 transition-all duration-300 shadow-sm relative group/tooltip" title="Clique para copiar o nick do Discord">
-                            <!-- Custom Discord Logo SVG -->
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 127.14 96.36" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M107.7,8.07A105.15,105.15,0,0,0,77.26,0a77.19,77.19,0,0,0-3.3,6.83A96.67,96.67,0,0,0,52.88,6.83,77.19,77.19,0,0,0,49.58,0,105.15,105.15,0,0,0,19.14,8.07C3,32.22-1.42,55.77,1,79a105.77,105.77,0,0,0,32,16.15,77.7,77.7,0,0,0,6.77-11,68.56,68.56,0,0,1-10.74-5.12c.91-.66,1.8-1.34,2.65-2a75.58,75.58,0,0,0,64,0c.85.71,1.74,1.39,2.65,2a68.56,68.56,0,0,1-10.74,5.12,77.7,77.7,0,0,0,6.77,11,105.77,105.77,0,0,0,32-16.15C129.35,55.77,124.62,32.22,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53S36.18,40.36,42.45,40.36,53.83,46,53.83,53,48.72,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.24,60,73.24,53S78.41,40.36,84.69,40.36,96.07,46,96.07,53,91,65.69,84.69,65.69Z"/>
+                <!-- Contact Channel (Discord only) -->
+                <div class="pt-5 border-t border-hairline">
+                    <div class="text-xs text-muted mb-3 font-medium" data-i18n="contactChannelsLabel">Chame diretamente no Discord para solicitar orçamento</div>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+                        <button id="btn-copy-discord" type="button" class="btn-primary relative">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 127.14 96.36" aria-hidden="true">
+                                <path
+                                    d="M107.7,8.07A105.15,105.15,0,0,0,77.26,0a77.19,77.19,0,0,0-3.3,6.83A96.67,96.67,0,0,0,52.88,6.83,77.19,77.19,0,0,0,49.58,0,105.15,105.15,0,0,0,19.14,8.07C3,32.22-1.42,55.77,1,79a105.77,105.77,0,0,0,32,16.15,77.7,77.7,0,0,0,6.77-11,68.56,68.56,0,0,1-10.74-5.12c.91-.66,1.8-1.34,2.65-2a75.58,75.58,0,0,0,64,0c.85.71,1.74,1.39,2.65,2a68.56,68.56,0,0,1-10.74,5.12,77.7,77.7,0,0,0,6.77,11,105.77,105.77,0,0,0,32-16.15C129.35,55.77,124.62,32.22,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53S36.18,40.36,42.45,40.36,53.83,46,53.83,53,48.72,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.24,60,73.24,53S78.41,40.36,84.69,40.36,96.07,46,96.07,53,91,65.69,84.69,65.69Z" />
                             </svg>
-                            <span>peuzadaxx</span>
-                            <!-- Tooltip -->
-                            <span id="discord-tooltip" class="absolute -top-10 left-1/2 -translate-x-1/2 px-3 py-1 bg-zinc-900 text-xs text-white rounded-lg opacity-0 pointer-events-none transition-all duration-300 whitespace-nowrap shadow-md">Copiado!</span>
+                            <span id="discord-handle">peuzadaxx</span>
+                            <i data-lucide="copy" class="w-3.5 h-3.5 opacity-80"></i>
+                            <span id="discord-tooltip"
+                                class="absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-zinc-900 text-white text-xs opacity-0 pointer-events-none transition-opacity whitespace-nowrap"
+                                data-i18n="copied">Copiado</span>
                         </button>
                     </div>
                 </div>
@@ -507,918 +476,362 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="border-t border-zinc-200 py-12 text-center text-zinc-500 text-sm font-medium">
-        <p>© <span id="current-year"></span> PEU. All rights reserved.</p>
+    <footer class="border-t border-hairline py-10">
+        <div
+            class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                <span>© <span id="current-year"></span> PEU</span>
+            </div>
+            <div class="font-mono-meta" data-i18n="footerTagline">Thumbnails 16:9 · Photoshop · Illustrator · Blender 3D
+            </div>
+        </div>
     </footer>
 
-    <!-- ADMIN MODAL OVERLAY -->
-    <div id="admin-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 animate-fade-in">
-        <div class="bg-white border border-zinc-200 rounded-2xl w-full max-w-md p-6 relative shadow-2xl max-h-[90vh] overflow-y-auto flex flex-col text-zinc-950">
-            
-            <button id="btn-close-modal" class="absolute top-4 right-4 text-zinc-400 hover:text-zinc-950 z-10">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-
-            <!-- VIEW: LOGIN -->
-            <div id="view-login" class="flex flex-col gap-4">
-                <div class="flex justify-center mb-2">
-                    <div class="p-3 bg-red-50 text-red-600 rounded-full">
-                        <i data-lucide="lock" class="w-6 h-6"></i>
-                    </div>
-                </div>
-                <h2 data-i18n="adminLogin" class="text-2xl font-bold text-center mb-4 font-head">Acesso Restrito</h2>
-                
-                <form id="form-login" class="flex flex-col gap-4">
-                    <div class="flex flex-col gap-2">
-                        <label data-i18n="passwordLabel" class="text-sm font-semibold text-zinc-700">Senha</label>
-                        <input type="password" id="input-password" class="bg-zinc-50 border border-zinc-300 rounded-lg px-4 py-3 text-zinc-950 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-colors" placeholder="••••••••">
-                        <span id="login-error" class="text-red-600 text-sm hidden font-medium">Senha incorreta.</span>
-                    </div>
-                    <button type="submit" data-i18n="loginBtn" class="bg-zinc-950 text-white rounded-lg px-4 py-3 font-semibold hover:bg-zinc-800 transition-colors mt-2">
-                        Entrar
+    <!-- LIGHTBOX + YOUTUBE SIMULATOR MODAL -->
+    <div id="lightbox-modal"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+        role="dialog" aria-modal="true" aria-labelledby="lb-title">
+        <div class="surface-card rounded-2xl w-full max-w-5xl max-h-[92vh] overflow-hidden flex flex-col">
+            <!-- Modal Header -->
+            <div class="px-5 py-3.5 border-b border-hairline flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button id="lb-tab-view" type="button"
+                        class="px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors"
+                        data-i18n="lbViewTab">Visualização</button>
+                    <button id="lb-tab-yt" type="button"
+                        class="px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors flex items-center gap-1.5">
+                        <i data-lucide="play-square" class="w-3.5 h-3.5"></i>
+                        <span data-i18n="lbYtTab">Simular no YouTube</span>
                     </button>
-                </form>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                    <button id="lb-prev" type="button" class="icon-btn" aria-label="Anterior" title="Anterior">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                    <button id="lb-next" type="button" class="icon-btn" aria-label="Próxima" title="Próxima">
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                    <button id="lb-close" type="button" class="icon-btn ml-1" aria-label="Fechar" title="Fechar (ESC)">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
             </div>
 
-            <!-- VIEW: DASHBOARD (ADMIN LOGGED IN) -->
-            <div id="view-dashboard" class="hidden flex flex-col">
-                <div class="flex items-center justify-between mb-4">
-                    <h2 data-i18n="adminPanel" class="text-2xl font-bold font-head">Painel de Controle</h2>
-                    <button id="btn-logout" type="button" data-i18n="logout" class="text-xs text-zinc-500 hover:text-red-600 underline font-medium">
-                        Sair
-                    </button>
-                </div>
-
-                <!-- TABS -->
-                <div class="flex bg-zinc-100 p-1 rounded-lg mb-6">
-                    <button id="tab-upload" data-i18n="addThumb" class="flex-1 py-2 text-sm font-semibold rounded-md transition-colors bg-white text-zinc-950 shadow-sm">
-                        Adicionar Thumbnail
-                    </button>
-                    <button id="tab-filters" data-i18n="manageFilters" class="flex-1 py-2 text-sm font-semibold rounded-md transition-colors text-zinc-500 hover:text-zinc-950">
-                        Gerenciar Filtros
-                    </button>
-                </div>
-
-                <!-- TAB CONTENT: UPLOAD -->
-                <form id="form-upload" class="flex flex-col gap-4 animate-fade-in">
-                    <div class="flex flex-col gap-2">
-                        <label data-i18n="thumbTitle" class="text-sm font-semibold text-zinc-700">Título da Thumbnail</label>
-                        <input type="text" id="input-title" class="bg-zinc-50 border border-zinc-300 rounded-lg px-4 py-3 text-zinc-950 focus:outline-none focus:border-red-600 transition-colors" placeholder="Ex: Gameplay de Minecraft" required>
+            <!-- Modal Body -->
+            <div class="overflow-y-auto p-5 flex-1">
+                <!-- TAB 1: HIGH-RES VIEW -->
+                <div id="lb-panel-view" class="flex flex-col gap-4">
+                    <div class="relative aspect-video rounded-xl overflow-hidden bg-zinc-950 border border-hairline">
+                        <img id="lb-img" src="" alt="" class="w-full h-full object-contain">
                     </div>
-
-                    <div class="flex flex-col gap-2">
-                        <label data-i18n="selectCategory" class="text-sm font-semibold text-zinc-700">Categoria da Thumbnail</label>
-                        <select id="select-category" class="bg-zinc-50 border border-zinc-300 rounded-lg px-4 py-3 text-zinc-950 focus:outline-none focus:border-red-600 transition-colors appearance-none" required>
-                            <option value="" disabled selected>Selecione uma categoria...</option>
-                            <!-- Injetado via JS -->
-                        </select>
-                        <span id="no-cat-warning" class="hidden text-xs text-amber-600 font-medium">Adicione categorias primeiro na aba 'Gerenciar Filtros'.</span>
-                    </div>
-
-                    <div class="flex flex-col gap-2">
-                        <label data-i18n="selectImage" class="text-sm font-semibold text-zinc-700">Selecionar Imagem</label>
-                        <div class="relative border-2 border-dashed border-zinc-300 hover:border-zinc-500 rounded-xl p-6 flex flex-col items-center justify-center gap-3 transition-colors bg-zinc-50 cursor-pointer overflow-hidden min-h-[120px]">
-                            <img id="image-preview" src="" alt="Preview" class="hidden absolute inset-0 w-full h-full object-cover opacity-60">
-                            <div id="image-placeholder" class="flex flex-col items-center">
-                                <i data-lucide="upload-cloud" class="w-6 h-6 text-zinc-400 mb-2"></i>
-                                <span class="text-sm text-zinc-500 font-medium text-center">Clique para buscar</span>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span id="lb-cat"
+                                    class="px-2 py-0.5 rounded bg-red-600/10 text-accent text-xs font-medium"></span>
+                                <span id="lb-metric"
+                                    class="hidden px-2 py-0.5 rounded surface-subtle font-mono-meta text-xs text-secondary"></span>
                             </div>
-                            <input type="file" id="input-file" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" required>
+                            <h3 id="lb-title" class="font-head text-lg font-semibold text-primary"></h3>
+                        </div>
+                        <a id="lb-video-link" href="#" target="_blank" rel="noopener noreferrer"
+                            class="hidden btn-secondary text-xs">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="watchVideo">Ver vídeo no YouTube</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- TAB 2: YOUTUBE FEED SIMULATOR -->
+                <div id="lb-panel-yt" class="hidden flex flex-col gap-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex-1 min-w-[220px]">
+                            <label for="yt-sim-title-input" class="sr-only">Título de teste</label>
+                            <input id="yt-sim-title-input" type="text" class="field-input text-xs"
+                                placeholder="Teste o título do vídeo no feed...">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="yt-toggle-theme" type="button" class="btn-secondary py-1.5 px-3 text-xs">
+                                <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+                                <span id="yt-theme-label">Dark</span>
+                            </button>
+                            <button id="yt-toggle-device" type="button" class="btn-secondary py-1.5 px-3 text-xs">
+                                <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                                <span id="yt-device-label">Desktop</span>
+                            </button>
                         </div>
                     </div>
 
-                    <button type="submit" id="btn-save-thumb" disabled class="w-full mt-2 px-4 py-3 rounded-lg bg-red-600 text-white font-bold hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
-                        <i data-lucide="plus" class="w-4 h-4"></i>
-                        <span data-i18n="save">Salvar</span>
-                    </button>
-                </form>
+                    <!-- Simulated YouTube Shell -->
+                    <div id="yt-sim-shell"
+                        class="yt-sim-dark rounded-xl border border-hairline overflow-hidden transition-colors">
+                        <!-- Fake YT Topbar -->
+                        <div class="px-4 py-2.5 border-b yt-border flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-1.5 font-semibold text-sm tracking-tight">
+                                <span class="w-5 h-3.5 rounded bg-red-600 inline-flex items-center justify-center">
+                                    <span
+                                        class="w-0 h-0 border-y-[3px] border-y-transparent border-l-[5px] border-l-white ml-0.5"></span>
+                                </span>
+                                <span>YouTube</span>
+                            </div>
+                            <div class="hidden sm:flex items-center gap-2 text-xs">
+                                <span class="px-2.5 py-1 rounded-md yt-chip-active font-medium"
+                                    data-i18n="ytAll">Tudo</span>
+                                <span class="px-2.5 py-1 rounded-md yt-chip">Gaming</span>
+                                <span class="px-2.5 py-1 rounded-md yt-chip">Podcasts</span>
+                                <span class="px-2.5 py-1 rounded-md yt-chip">Ao vivo</span>
+                            </div>
+                        </div>
 
-                <!-- TAB CONTENT: FILTERS -->
-                <div id="form-filters" class="hidden flex flex-col gap-4 animate-fade-in">
-                    <form id="form-add-category" class="flex gap-2">
-                        <input type="text" id="input-category" class="flex-1 bg-zinc-50 border border-zinc-300 rounded-lg px-4 py-2 text-sm text-zinc-950 focus:outline-none focus:border-red-600 transition-colors" placeholder="Ex: Minecraft" required>
-                        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-4 rounded-lg transition-colors flex items-center justify-center">
-                            <i data-lucide="plus" class="w-4 h-4"></i>
-                        </button>
-                    </form>
-
-                    <div class="mt-4 bg-zinc-50 rounded-lg border border-zinc-200 p-2 max-h-[200px] overflow-y-auto">
-                        <ul id="admin-category-list" class="flex flex-col gap-1">
-                            <!-- Injetado via JS -->
-                        </ul>
-                        <p id="empty-categories-msg" data-i18n="noCategories" class="hidden text-center text-zinc-500 text-sm py-4 font-medium">Nenhuma categoria cadastrada.</p>
+                        <!-- Simulated Feed Grid -->
+                        <div id="yt-sim-grid"
+                            class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mx-auto transition-all">
+                            <!-- Injected via JS -->
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- MAIN JAVASCRIPT LOGIC -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+    <!-- ADMIN MODAL -->
+    <div id="admin-modal"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+        role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+        <div id="admin-modal-card" class="surface-card rounded-2xl w-full max-w-5xl max-h-[92vh] overflow-y-auto p-6 sm:p-8 relative">
+            <button id="btn-close-modal" type="button" class="icon-btn absolute top-5 right-5" aria-label="Fechar">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
 
-        // --- FIREBASE CONFIGURATION ---
-        const firebaseConfig = {
-            apiKey: "AIzaSyDCLrDpsrbj_cFfBk3mZ_cvTlrc0XBVt34",
-            authDomain: "portfolio-peu.firebaseapp.com",
-            projectId: "portfolio-peu",
-            storageBucket: "portfolio-peu.firebasestorage.app",
-            messagingSenderId: "1074335993893",
-            appId: "1:1074335993893:web:b95c50ca6fd1fe706defcc",
-            measurementId: "G-N44MVCBDFQ"
-        };
-        const app = initializeApp(firebaseConfig);
-        const analytics = getAnalytics(app);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        const appId = "portfolio-peu";
+            <!-- VIEW: LOGIN (Firebase Email/Password) -->
+            <div id="view-login" class="flex flex-col gap-4 max-w-md mx-auto py-4">
+                <div class="flex items-center gap-3 pr-10">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-red-600/10 text-accent flex items-center justify-center shrink-0">
+                        <i data-lucide="lock" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 id="admin-modal-title" data-i18n="adminLogin"
+                            class="font-head text-lg font-semibold text-primary">Acesso administrativo</h2>
+                        <p data-i18n="adminLoginSub" class="text-xs text-muted">Entre com sua conta Firebase Auth</p>
+                    </div>
+                </div>
 
-        // --- DICTIONARY (TRANSLATIONS) ---
-        const dict = {
-            pt: {
-                freelance: "Disponível para projetos",
-                heroTitle: "Design que conta <span class='text-red-600'>histórias.</span>",
-                heroSub: "Especialista em Thumbnails de alta conversão.",
-                viewWork: "Ver Trabalhos",
-                contactBtn: "Entrar em Contato",
-                scrollDown: "Role para baixo",
-                navWork: "Trabalhos",
-                navTools: "Ferramentas",
-                navAbout: "Sobre & Contato",
-                navContact: "Contato",
-                emptyGallery: "Nenhuma thumbnail adicionada ainda.",
-                adminLogin: "Acesso Restrito",
-                passwordLabel: "Senha",
-                loginBtn: "Entrar",
-                adminPanel: "Painel de Controle",
-                addThumb: "Adicionar Thumbnail",
-                manageFilters: "Gerenciar Filtros",
-                thumbTitle: "Título da Thumbnail",
-                selectImage: "Selecionar Imagem",
-                selectCategory: "Categoria da Thumbnail",
-                addCategory: "Novo Filtro / Categoria",
-                save: "Salvar",
-                saving: "Salvando...",
-                cancel: "Cancelar",
-                wrongPassword: "Senha incorreta.",
-                logout: "Sair",
-                allFilter: "Todos",
-                loadingGallery: "Carregando thumbnails...",
-                noCategories: "Nenhuma categoria cadastrada.",
-                seeMore: "Ver todas as thumbnails",
-                ctaTitle: "Vamos criar algo incrível juntos?",
-                ctaDescription: "Precisa de thumbnails profissionais que chamam a atenção do seu público e aumentam o seu CTR? Entre em contato agora e vamos discutir o seu projeto!",
-                toolsTitle: "Ferramentas que utilizo",
-                toolsPsDesc: "Manipulação e composição de imagens de alto impacto",
-                toolsAiDesc: "Criação de vetores, formas e elementos gráficos",
-                toolsBlenderDesc: "Modelagem 3D, iluminação e renderização para assets",
-                stat1: "Thumbnails criadas",
-                stat2: "Clientes atendidos",
-                stat3: "Anos de experiência",
-                stat4: "Satisfação garantida",
-                aboutBadge: "Sobre mim",
-                aboutTitle: "Olá, eu sou o PEU 👋",
-                aboutText: "Sou designer especializado em thumbnails de alta conversão para conteúdos digitais. Combino técnicas de Photoshop, Illustrator e Blender 3D para criar artes que chamam a atenção e aumentam o CTR dos seus vídeos."
-            },
-            en: {
-                freelance: "Available for freelance",
-                heroTitle: "Design that tells <span class='text-red-600'>stories.</span>",
-                heroSub: "High-conversion Thumbnail Specialist.",
-                viewWork: "View Work",
-                contactBtn: "Get in Touch",
-                scrollDown: "Scroll",
-                navWork: "Work",
-                navTools: "Tools",
-                navAbout: "About & Contact",
-                navContact: "Contact",
-                emptyGallery: "No thumbnails added yet.",
-                adminLogin: "Restricted Access",
-                passwordLabel: "Password",
-                loginBtn: "Enter",
-                adminPanel: "Control Panel",
-                addThumb: "Add Thumbnail",
-                manageFilters: "Manage Filters",
-                thumbTitle: "Thumbnail Title",
-                selectImage: "Select Image",
-                selectCategory: "Thumbnail Category",
-                addCategory: "New Filter / Category",
-                save: "Save",
-                saving: "Saving...",
-                cancel: "Cancel",
-                wrongPassword: "Wrong password.",
-                logout: "Logout",
-                allFilter: "All",
-                noCategories: "No categories added.",
-                seeMore: "View all thumbnails",
-                ctaTitle: "Let's create something amazing together?",
-                ctaDescription: "Need professional thumbnails that grab your audience's attention and boost your CTR? Get in touch now and let's discuss your project!",
-                toolsTitle: "Tools I use",
-                toolsPsDesc: "High-impact image manipulation and composition",
-                toolsAiDesc: "Vector creation, shapes, and graphic elements",
-                toolsBlenderDesc: "3D modeling, lighting, and rendering for assets",
-                stat1: "Thumbnails created",
-                stat2: "Happy clients",
-                stat3: "Years of experience",
-                stat4: "Satisfaction guaranteed",
-                aboutBadge: "About me",
-                aboutTitle: "Hi, I'm PEU 👋",
-                aboutText: "I'm a designer specialized in high-conversion thumbnails for digital content. I combine Photoshop, Illustrator and Blender 3D to create eye-catching art that boosts the CTR of your videos."
-            }
-        };
+                <form id="form-login" class="flex flex-col gap-3 mt-2">
+                    <div class="flex flex-col gap-1.5">
+                        <label for="input-email" data-i18n="emailLabel"
+                            class="text-xs font-medium text-secondary">E-mail</label>
+                        <input type="email" id="input-email" class="field-input" placeholder="seu@email.com"
+                            autocomplete="username" required>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                        <label for="input-password" data-i18n="passwordLabel"
+                            class="text-xs font-medium text-secondary">Senha</label>
+                        <input type="password" id="input-password" class="field-input" placeholder="••••••••"
+                            autocomplete="current-password" required>
+                    </div>
+                    <p id="login-error" class="hidden text-xs text-red-600 font-medium"></p>
+                    <button type="submit" id="btn-login-submit" class="btn-primary w-full mt-1">
+                        <span data-i18n="loginBtn">Entrar</span>
+                    </button>
+                </form>
+            </div>
 
-        // --- STATE VARIABLES ---
-        let currentLang = 'pt';
-        let currentUser = null;
-        let thumbnails = [];
-        let categories = [];
-        let activeFilter = 'all';
-        let showAllThumbs = false;
-        let isAdmin = false;
-        let adminTab = 'upload'; // 'upload' or 'filters'
-        let newImageBase64 = '';
-        let isUploading = false;
-        let isLoadingGallery = true;
+            <!-- VIEW: DASHBOARD -->
+            <div id="view-dashboard" class="hidden flex-col gap-6">
+                <div class="flex items-center justify-between pr-12">
+                    <div>
+                        <h2 data-i18n="adminPanel" class="font-head text-xl font-semibold text-primary">Painel de controle</h2>
+                        <p id="admin-user-email" class="text-xs text-muted font-mono-meta mt-0.5"></p>
+                    </div>
+                    <button id="btn-logout" type="button" data-i18n="logout"
+                        class="text-xs text-muted hover:text-accent underline cursor-pointer">
+                        Sair
+                    </button>
+                </div>
 
-        // --- DOM ELEMENTS ---
-        const dom = {
-            themeBtn: document.getElementById('btn-theme'),
-            iconTheme: document.getElementById('icon-theme'),
-            langBtn: document.getElementById('btn-lang'),
-            langDisplay: document.getElementById('lang-display'),
-            adminToggleBtn: document.getElementById('btn-admin-toggle'),
-            iconLock: document.getElementById('icon-lock'),
-            modal: document.getElementById('admin-modal'),
-            closeModalBtn: document.getElementById('btn-close-modal'),
-            
-            viewLogin: document.getElementById('view-login'),
-            viewDashboard: document.getElementById('view-dashboard'),
-            formLogin: document.getElementById('form-login'),
-            inputPassword: document.getElementById('input-password'),
-            loginError: document.getElementById('login-error'),
-            btnLogout: document.getElementById('btn-logout'),
-            
-            tabUpload: document.getElementById('tab-upload'),
-            tabFilters: document.getElementById('tab-filters'),
-            formUpload: document.getElementById('form-upload'),
-            formFilters: document.getElementById('form-filters'),
-            
-            inputFile: document.getElementById('input-file'),
-            imagePreview: document.getElementById('image-preview'),
-            imagePlaceholder: document.getElementById('image-placeholder'),
-            inputTitle: document.getElementById('input-title'),
-            selectCategory: document.getElementById('select-category'),
-            noCatWarning: document.getElementById('no-cat-warning'),
-            btnSaveThumb: document.getElementById('btn-save-thumb'),
-            
-            formAddCategory: document.getElementById('form-add-category'),
-            inputCategory: document.getElementById('input-category'),
-            adminCategoryList: document.getElementById('admin-category-list'),
-            emptyCategoriesMsg: document.getElementById('empty-categories-msg'),
-            
-            filtersContainer: document.getElementById('filters-container'),
-            galleryContainer: document.getElementById('gallery-container'),
-            seeMoreContainer: document.getElementById('see-more-container'),
-            btnSeeMore: document.getElementById('btn-see-more'),
-            galleryLoading: document.getElementById('gallery-loading'),
-            emptyGallery: document.getElementById('empty-gallery'),
-            
-            currentYear: document.getElementById('current-year')
-        };
+                <!-- Tabs -->
+                <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-xl surface-subtle">
+                    <button id="tab-upload" type="button" data-i18n="tabThumbs"
+                        class="py-2.5 text-xs font-medium rounded-lg cursor-pointer transition-colors">Thumbnails</button>
+                    <button id="tab-filters" type="button" data-i18n="tabFilters"
+                        class="py-2.5 text-xs font-medium rounded-lg cursor-pointer transition-colors">Categorias</button>
+                    <button id="tab-reviews" type="button" data-i18n="tabReviews"
+                        class="py-2.5 text-xs font-medium rounded-lg cursor-pointer transition-colors">Avaliações</button>
+                </div>
 
-        // --- THEME TOGGLE LOGIC ---
-        const updateThemeIcon = () => {
-            if (!dom.iconTheme) return;
-            const isDark = document.documentElement.classList.contains('dark');
-            dom.iconTheme.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
-            lucide.createIcons();
-        };
+                <!-- TAB 1: UPLOAD / EDIT THUMBNAIL -->
+                <div id="panel-upload" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <form id="form-upload" class="lg:col-span-6 flex flex-col gap-3">
+                        <input type="hidden" id="edit-thumb-id" value="">
 
-        // --- INITIALIZATION ---
-        document.addEventListener('DOMContentLoaded', () => {
-            updateThemeIcon();
-            lucide.createIcons();
-            dom.currentYear.innerText = new Date().getFullYear();
-            
-            // Detect Language
-            const browserLang = navigator.language || navigator.userLanguage;
-            if (browserLang.toLowerCase().includes('en')) {
-                currentLang = 'en';
-            }
-            updateTranslations();
+                        <div class="flex items-center justify-between">
+                            <span id="form-upload-heading" class="text-sm font-semibold text-primary"
+                                data-i18n="addThumb">Nova thumbnail</span>
+                            <button id="btn-cancel-edit" type="button"
+                                class="hidden text-xs text-muted hover:text-primary underline cursor-pointer"
+                                data-i18n="cancelEdit">Cancelar edição</button>
+                        </div>
 
-            // Theme Button Click Listener
-            if (dom.themeBtn) {
-                dom.themeBtn.addEventListener('click', () => {
-                    document.documentElement.classList.toggle('dark');
-                    const isDark = document.documentElement.classList.contains('dark');
-                    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-                    updateThemeIcon();
-                    renderFilters();
-                    renderGallery();
-                });
-            }
+                        <div class="flex flex-col gap-1">
+                            <label for="input-title" data-i18n="thumbTitle"
+                                class="text-xs font-medium text-secondary">Título</label>
+                            <input type="text" id="input-title" class="field-input"
+                                placeholder="Ex: Sobrevivi 100 dias no Minecraft" required>
+                        </div>
 
-            // ---- CUSTOM CURSOR ----
-            const cursorOuter = document.getElementById('cursor-outer');
-            const cursorDot = document.getElementById('cursor-dot');
-            let mouseX = 0, mouseY = 0, outerX = 0, outerY = 0;
-            document.addEventListener('mousemove', e => {
-                mouseX = e.clientX; mouseY = e.clientY;
-                cursorDot.style.left = mouseX + 'px';
-                cursorDot.style.top = mouseY + 'px';
-            });
-            function animateCursor() {
-                outerX += (mouseX - outerX) * 0.12;
-                outerY += (mouseY - outerY) * 0.12;
-                cursorOuter.style.left = outerX + 'px';
-                cursorOuter.style.top = outerY + 'px';
-                requestAnimationFrame(animateCursor);
-            }
-            animateCursor();
-            document.querySelectorAll('a, button, [role="button"]').forEach(el => {
-                el.addEventListener('mouseenter', () => {
-                    cursorOuter.style.width = '52px';
-                    cursorOuter.style.height = '52px';
-                    cursorOuter.style.borderColor = 'rgba(220,38,38,0.9)';
-                    cursorDot.style.transform = 'translate(-50%,-50%) scale(0.5)';
-                });
-                el.addEventListener('mouseleave', () => {
-                    cursorOuter.style.width = '36px';
-                    cursorOuter.style.height = '36px';
-                    cursorOuter.style.borderColor = 'rgba(220,38,38,0.4)';
-                    cursorDot.style.transform = 'translate(-50%,-50%) scale(1)';
-                });
-            });
-
-            // ---- SCROLL PROGRESS BAR ----
-            const progressBar = document.getElementById('scroll-progress');
-            window.addEventListener('scroll', () => {
-                const scrollTop = document.documentElement.scrollTop;
-                const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-                progressBar.style.width = (scrollTop / docHeight * 100) + '%';
-            }, { passive: true });
-
-            // ---- HERO CANVAS ----
-            const canvas = document.getElementById('hero-canvas');
-            if (canvas) {
-                const ctx = canvas.getContext('2d');
-                let particles = [];
-                function resizeCanvas() {
-                    if (canvas.parentElement) {
-                        canvas.width = canvas.parentElement.clientWidth;
-                        canvas.height = canvas.parentElement.clientHeight;
-                    } else {
-                        canvas.width = canvas.offsetWidth || window.innerWidth;
-                        canvas.height = canvas.offsetHeight || window.innerHeight;
-                    }
-                }
-                resizeCanvas();
-                window.addEventListener('resize', resizeCanvas);
-                class Particle {
-                    constructor() { this.reset(); }
-                    reset() {
-                        const isDark = document.documentElement.classList.contains('dark');
-                        this.x = Math.random() * canvas.width;
-                        this.y = Math.random() * canvas.height;
-                        this.size = Math.random() * 2 + 0.5;
-                        this.speedX = (Math.random() - 0.5) * 0.4;
-                        this.speedY = (Math.random() - 0.5) * 0.4;
-                        this.opacity = Math.random() * 0.4 + 0.1;
-                        this.color = isDark 
-                            ? (Math.random() > 0.3 ? '161,161,170' : '220,38,38')
-                            : (Math.random() > 0.3 ? '113,113,122' : '220,38,38');
-                    }
-                    update() {
-                        this.x += this.speedX;
-                        this.y += this.speedY;
-                        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
-                    }
-                    draw() {
-                        ctx.beginPath();
-                        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                        ctx.fillStyle = `rgba(${this.color},${this.opacity})`;
-                        ctx.fill();
-                    }
-                }
-                for (let i = 0; i < 70; i++) particles.push(new Particle());
-                function animateParticles() {
-                    const isDark = document.documentElement.classList.contains('dark');
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                    particles.forEach(p => { p.update(); p.draw(); });
-                    for (let i = 0; i < particles.length; i++) {
-                        for (let j = i + 1; j < particles.length; j++) {
-                            const dx = particles[i].x - particles[j].x;
-                            const dy = particles[i].y - particles[j].y;
-                            const dist = Math.sqrt(dx*dx + dy*dy);
-                            if (dist < 100) {
-                                ctx.beginPath();
-                                ctx.moveTo(particles[i].x, particles[i].y);
-                                ctx.lineTo(particles[j].x, particles[j].y);
-                                ctx.strokeStyle = isDark 
-                                    ? `rgba(255,255,255,${0.04 * (1 - dist/100)})`
-                                    : `rgba(0,0,0,${0.04 * (1 - dist/100)})`;
-                                ctx.lineWidth = 0.5;
-                                ctx.stroke();
-                            }
-                        }
-                    }
-                    requestAnimationFrame(animateParticles);
-                }
-                animateParticles();
-            }
-
-            // ---- TYPEWRITER ----
-            const typewriterEl = document.getElementById('typewriter-text');
-            const typewriterPhrases = {
-                pt: ['Especialista em Thumbnails de alta conversão.', 'Designer Criativo com Blender 3D.', 'Expert em aumentar seu CTR.', 'Artes que chamam atenção.'],
-                en: ['High-conversion Thumbnail Specialist.', 'Creative Designer with Blender 3D.', 'Expert in boosting your CTR.', 'Art that grabs attention.']
-            };
-            let twPhrase = 0, twChar = 0, twDeleting = false;
-            function typewriterTick() {
-                const phrases = typewriterPhrases[currentLang];
-                const current = phrases[twPhrase];
-                if (!twDeleting) {
-                    twChar++;
-                    if (twChar > current.length) { twDeleting = true; setTimeout(typewriterTick, 2000); return; }
-                } else {
-                    twChar--;
-                    if (twChar === 0) { twDeleting = false; twPhrase = (twPhrase + 1) % phrases.length; }
-                }
-                if (typewriterEl) typewriterEl.textContent = current.substring(0, twChar);
-                setTimeout(typewriterTick, twDeleting ? 35 : 65);
-            }
-            typewriterTick();
-
-            // ---- SCROLL REVEAL (generic) ----
-            const revealEls = document.querySelectorAll('.scroll-reveal');
-            const revealObserver = new IntersectionObserver((entries) => {
-                entries.forEach((entry, i) => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.transitionDelay = (i * 0.05) + 's';
-                        entry.target.classList.add('revealed');
-                    }
-                });
-            }, { threshold: 0.1 });
-            revealEls.forEach(el => revealObserver.observe(el));
-
-            // ---- CTA ANIMATION ----
-            const ctaContainer = document.querySelector('.cta-animate-container');
-            if (ctaContainer) {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) ctaContainer.classList.add('animated');
-                    });
-                }, { threshold: 0.15 });
-                observer.observe(ctaContainer);
-            }
-
-            // ---- TOOLS ANIMATION ----
-            const toolsContainer = document.querySelector('.tools-animate-container');
-            if (toolsContainer) {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) toolsContainer.classList.add('animated');
-                    });
-                }, { threshold: 0.1 });
-                observer.observe(toolsContainer);
-            }
-
-            // ---- STATS COUNTER ANIMATION ----
-            const statEls = document.querySelectorAll('.stat-number[data-target]');
-            const statsObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const el = entry.target;
-                        const target = parseInt(el.dataset.target);
-                        const suffix = el.dataset.suffix || '';
-                        let current = 0;
-                        const step = Math.ceil(target / 40);
-                        const timer = setInterval(() => {
-                            current = Math.min(current + step, target);
-                            el.textContent = current + suffix;
-                            if (current >= target) clearInterval(timer);
-                        }, 30);
-                        statsObserver.unobserve(el);
-                    }
-                });
-            }, { threshold: 0.5 });
-            statEls.forEach(el => statsObserver.observe(el));
-
-            // ---- 3D TILT ON TOOL CARDS ----
-            document.querySelectorAll('.tilt-card').forEach(card => {
-                card.addEventListener('mousemove', e => {
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    const cx = rect.width / 2, cy = rect.height / 2;
-                    const rotY = ((x - cx) / cx) * 10;
-                    const rotX = -((y - cy) / cy) * 10;
-                    card.style.transform = `perspective(600px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px)`;
-                    card.style.boxShadow = `0 10px 30px -10px rgba(0,0,0,0.08)`;
-                });
-                card.addEventListener('mouseleave', () => {
-                    card.style.transform = '';
-                    card.style.boxShadow = '';
-                });
-            });
-
-            // ---- ACTIVE NAV on SCROLL ----
-            const navLinks = document.querySelectorAll('.nav-link');
-            const sections = document.querySelectorAll('section[id], main');
-            window.addEventListener('scroll', () => {
-                let current = '';
-                sections.forEach(sec => {
-                    if (window.scrollY >= sec.offsetTop - 120) current = sec.id || 'gallery';
-                });
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    const href = link.getAttribute('href')?.replace('#','');
-                    if (href === current) link.classList.add('active');
-                });
-            }, { passive: true });
-
-            // Init Firebase Auth
-            initAuth();
-            setupEventListeners();
-        });
-
-        const initAuth = async () => {
-            try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-            } catch (error) {
-                console.error("Auth error:", error);
-            }
-
-            onAuthStateChanged(auth, (user) => {
-                currentUser = user;
-                if (user) setupRealtimeListeners();
-            });
-        };
-
-        const setupRealtimeListeners = () => {
-            if (!currentUser) return;
-
-            const thumbsRef = collection(db, 'artifacts', appId, 'public', 'data', 'thumbnails');
-            onSnapshot(thumbsRef, (snapshot) => {
-                const items = [];
-                snapshot.forEach(doc => items.push({ id: doc.id, ...doc.data() }));
-                thumbnails = items.sort((a, b) => b.createdAt - a.createdAt);
-                isLoadingGallery = false;
-                renderGallery();
-            }, console.error);
-
-            const catRef = collection(db, 'artifacts', appId, 'public', 'data', 'categories');
-            onSnapshot(catRef, (snapshot) => {
-                const cats = [];
-                snapshot.forEach(doc => cats.push({ id: doc.id, ...doc.data() }));
-                categories = cats.sort((a, b) => a.name.localeCompare(b.name));
-                renderFilters();
-                updateAdminCategorySelect();
-                renderAdminCategoryList();
-            }, console.error);
-        };
-
-        // --- RENDERING UI ---
-        const updateTranslations = () => {
-            dom.langDisplay.innerText = currentLang.toUpperCase();
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (dict[currentLang][key]) {
-                    if (el.children.length > 0 && el.tagName !== 'BUTTON') {
-                         el.innerHTML = dict[currentLang][key];
-                    } else if (el.tagName === 'BUTTON' && el.querySelector('i')) {
-                         const iconHTML = el.querySelector('i').outerHTML;
-                         el.innerHTML = `${iconHTML} <span>${dict[currentLang][key]}</span>`;
-                    } else {
-                         el.innerHTML = dict[currentLang][key];
-                    }
-                }
-            });
-            lucide.createIcons();
-            renderFilters();
-        };
-
-        const renderFilters = () => {
-            dom.filtersContainer.innerHTML = '';
-            const isDark = document.documentElement.classList.contains('dark');
-            
-            const btnAll = document.createElement('button');
-            const isAllActive = activeFilter === 'all';
-            const inactiveClass = isDark 
-                ? 'bg-zinc-900 text-zinc-300 hover:bg-zinc-800 hover:text-white border border-zinc-800 font-semibold' 
-                : 'bg-white text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 border border-zinc-200 font-semibold';
-            
-            btnAll.className = `px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${isAllActive ? 'bg-red-600 text-white shadow-sm' : inactiveClass}`;
-            btnAll.innerText = dict[currentLang].allFilter;
-            btnAll.onclick = () => { activeFilter = 'all'; showAllThumbs = false; renderFilters(); renderGallery(); };
-            dom.filtersContainer.appendChild(btnAll);
-
-            categories.forEach(cat => {
-                const btn = document.createElement('button');
-                const isActive = activeFilter === cat.name;
-                btn.className = `px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${isActive ? 'bg-red-600 text-white shadow-sm' : inactiveClass}`;
-                btn.innerText = cat.name;
-                btn.onclick = () => { activeFilter = cat.name; showAllThumbs = false; renderFilters(); renderGallery(); };
-                dom.filtersContainer.appendChild(btn);
-            });
-        };
-
-        const renderGallery = () => {
-            // 3 colunas x 5 linhas = 15 thumbnails no limite inicial
-            const maxInitialThumbs = 15;
-            const filteredAll = activeFilter === 'all' ? thumbnails : thumbnails.filter(t => t.category === activeFilter);
-            const filtered = showAllThumbs ? filteredAll : filteredAll.slice(0, maxInitialThumbs);
-
-            if (isLoadingGallery) {
-                dom.galleryContainer.classList.add('hidden');
-                if (dom.seeMoreContainer) dom.seeMoreContainer.classList.add('hidden');
-                dom.emptyGallery.classList.add('hidden');
-                dom.galleryLoading.classList.remove('hidden');
-                return;
-            }
-
-            dom.galleryLoading.classList.add('hidden');
-
-            // Exibir ou ocultar o botão de ver todas
-            if (filteredAll.length > maxInitialThumbs && !showAllThumbs) {
-                dom.seeMoreContainer.classList.remove('hidden');
-            } else {
-                dom.seeMoreContainer.classList.add('hidden');
-            }
-
-            if (filtered.length === 0) {
-                dom.galleryContainer.classList.add('hidden');
-                dom.emptyGallery.classList.remove('hidden');
-                dom.emptyGallery.classList.add('flex');
-                dom.emptyGallery.classList.add('animate-fade-in-slow');
-            } else {
-                dom.galleryContainer.classList.remove('hidden');
-                dom.galleryContainer.classList.add('animate-fade-in-slow');
-                dom.emptyGallery.classList.add('hidden');
-                dom.emptyGallery.classList.remove('flex');
-                
-                dom.galleryContainer.innerHTML = filtered.map(thumb => `
-                    <div class="group relative aspect-video rounded-2xl overflow-hidden bg-white border border-zinc-200 hover:border-zinc-400 transition-all duration-500 cursor-pointer shadow-sm hover:shadow-md">
-                        <img src="${thumb.image}" alt="${thumb.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                            <div class="translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                                <span class="inline-block px-2.5 py-1 mb-2 bg-red-600 text-xs font-bold rounded text-white uppercase tracking-wider">
-                                    ${thumb.category}
-                                </span>
-                                <h3 class="text-xl font-bold text-white font-head shadow-sm">${thumb.title}</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="flex flex-col gap-1">
+                                <label for="select-category" data-i18n="selectCategory"
+                                    class="text-xs font-medium text-secondary">Categoria</label>
+                                <select id="select-category" class="field-input" required>
+                                    <option value="" disabled selected>Selecione...</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <label for="input-metric" data-i18n="metricLabel"
+                                    class="text-xs font-medium text-secondary">Resultado (opcional)</label>
+                                <input type="text" id="input-metric" class="field-input"
+                                    placeholder="Ex: 12.4% CTR · 420k views">
                             </div>
                         </div>
-                        ${isAdmin ? `
-                        <button data-id="${thumb.id}" class="delete-thumb-btn absolute top-4 right-4 p-2 bg-red-600 text-white rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 z-10 shadow-md">
-                            <i data-lucide="trash-2" class="w-4 h-4 pointer-events-none"></i>
+
+                        <div class="flex flex-col gap-1">
+                            <label for="input-video-url" data-i18n="videoUrlLabel"
+                                class="text-xs font-medium text-secondary">Link do vídeo no YouTube (opcional)</label>
+                            <input type="url" id="input-video-url" class="field-input"
+                                placeholder="https://youtube.com/watch?v=...">
+                        </div>
+
+                        <label class="flex items-center gap-2 text-xs text-secondary cursor-pointer select-none">
+                            <input type="checkbox" id="input-featured" class="rounded accent-red-600">
+                            <span data-i18n="featuredLabel">Destacar no topo da galeria</span>
+                        </label>
+
+                        <div class="flex flex-col gap-1">
+                            <label for="input-file" data-i18n="selectImage"
+                                class="text-xs font-medium text-secondary">Imagem (16:9)</label>
+                            <div
+                                class="relative border border-dashed border-hairline hover:border-red-600/50 rounded-xl p-5 flex flex-col items-center justify-center gap-2 surface-subtle cursor-pointer overflow-hidden min-h-[124px] transition-colors">
+                                <img id="image-preview" src="" alt="Preview"
+                                    class="hidden absolute inset-0 w-full h-full object-cover opacity-80">
+                                <div id="image-placeholder" class="flex flex-col items-center text-muted">
+                                    <i data-lucide="upload" class="w-5 h-5 mb-1"></i>
+                                    <span class="text-xs" data-i18n="clickToUpload">Clique para selecionar imagem</span>
+                                </div>
+                                <input type="file" id="input-file" accept="image/*"
+                                    class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                            </div>
+                            <span id="no-cat-warning" class="hidden text-xs text-amber-600">Adicione uma categoria primeiro na aba Categorias.</span>
+                        </div>
+
+                        <button type="submit" id="btn-save-thumb" disabled class="btn-primary w-full mt-1">
+                            <i data-lucide="check" class="w-4 h-4"></i>
+                            <span id="btn-save-thumb-label" data-i18n="save">Salvar</span>
                         </button>
-                        ` : ''}
+                    </form>
+
+                    <!-- Existing Thumbs Quick Manager -->
+                    <div class="lg:col-span-6 lg:border-l lg:border-hairline lg:pl-6 flex flex-col">
+                        <div class="text-sm font-semibold text-primary mb-3" data-i18n="existingThumbs">Thumbnails cadastradas</div>
+                        <ul id="admin-thumb-list" class="flex flex-col gap-2 max-h-[460px] overflow-y-auto pr-1">
+                            <!-- Injected via JS -->
+                        </ul>
                     </div>
-                `).join('');
-                lucide.createIcons();
-            }
-        };
+                </div>
 
-        const updateAdminCategorySelect = () => {
-            const defaultOpt = `<option value="" disabled selected>Selecione uma categoria...</option>`;
-            const options = categories.map(cat => `<option value="${cat.name}">${cat.name}</option>`).join('');
-            dom.selectCategory.innerHTML = defaultOpt + options;
-            if (categories.length === 0) dom.noCatWarning.classList.remove('hidden');
-            else dom.noCatWarning.classList.add('hidden');
-            validateUploadForm();
-        };
-
-        const renderAdminCategoryList = () => {
-            if (categories.length === 0) {
-                dom.adminCategoryList.innerHTML = '';
-                dom.emptyCategoriesMsg.classList.remove('hidden');
-            } else {
-                dom.emptyCategoriesMsg.classList.add('hidden');
-                dom.adminCategoryList.innerHTML = categories.map(cat => `
-                    <li class="flex items-center justify-between p-2.5 hover:bg-zinc-100 rounded-md group">
-                        <span class="flex items-center gap-2 text-sm text-zinc-700 font-medium">
-                            <i data-lucide="tag" class="w-4 h-4 text-zinc-400"></i> ${cat.name}
-                        </span>
-                        <button data-id="${cat.id}" class="delete-cat-btn text-zinc-400 hover:text-red-600 opacity-0 group-hover:opacity-100 transition-all" title="Deletar categoria">
-                            <i data-lucide="trash-2" class="w-4 h-4 pointer-events-none"></i>
+                <!-- TAB 2: CATEGORIES -->
+                <div id="panel-filters" class="hidden flex-col gap-4 max-w-xl">
+                    <form id="form-add-category" class="flex gap-2">
+                        <input type="text" id="input-category" class="field-input flex-1"
+                            placeholder="Ex: Minecraft, IRL, Finanças" required>
+                        <button type="submit" class="btn-primary px-4" aria-label="Adicionar categoria">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
                         </button>
-                    </li>
-                `).join('');
-                lucide.createIcons();
-            }
-        };
+                    </form>
+                    <div class="surface-subtle rounded-xl p-2 max-h-80 overflow-y-auto">
+                        <ul id="admin-category-list" class="flex flex-col gap-1"></ul>
+                        <p id="empty-categories-msg" data-i18n="noCategories"
+                            class="hidden text-center text-muted text-xs py-6">Nenhuma categoria cadastrada.</p>
+                    </div>
+                </div>
 
-        const switchAdminTab = (tab) => {
-            adminTab = tab;
-            if (tab === 'upload') {
-                dom.tabUpload.className = "flex-1 py-2 text-sm font-semibold rounded-md transition-colors bg-white text-zinc-950 shadow-sm";
-                dom.tabFilters.className = "flex-1 py-2 text-sm font-semibold rounded-md transition-colors text-zinc-500 hover:text-zinc-950";
-                dom.formUpload.classList.remove('hidden');
-                dom.formFilters.classList.add('hidden');
-            } else {
-                dom.tabFilters.className = "flex-1 py-2 text-sm font-semibold rounded-md transition-colors bg-white text-zinc-950 shadow-sm";
-                dom.tabUpload.className = "flex-1 py-2 text-sm font-semibold rounded-md transition-colors text-zinc-500 hover:text-zinc-950";
-                dom.formFilters.classList.remove('hidden');
-                dom.formUpload.classList.add('hidden');
-            }
-        };
+                <!-- TAB 3: CLIENT REVIEWS WITH LINKED THUMBNAIL -->
+                <div id="panel-reviews" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+                    <form id="form-review" class="lg:col-span-6 flex flex-col gap-3">
+                        <input type="hidden" id="edit-review-id" value="">
 
-        const toggleModal = (show) => {
-            if (show) {
-                dom.modal.classList.remove('hidden');
-                if (isAdmin) {
-                    dom.viewLogin.classList.add('hidden');
-                    dom.viewDashboard.classList.remove('hidden');
-                    dom.viewDashboard.classList.add('flex');
-                } else {
-                    dom.viewDashboard.classList.add('hidden');
-                    dom.viewDashboard.classList.remove('flex');
-                    dom.viewLogin.classList.remove('hidden');
-                    dom.inputPassword.value = '';
-                    dom.loginError.classList.add('hidden');
-                }
-            } else {
-                dom.modal.classList.add('hidden');
-            }
-        };
+                        <div class="flex items-center justify-between">
+                            <span id="form-review-heading" class="text-sm font-semibold text-primary"
+                                data-i18n="addReview">Nova avaliação</span>
+                            <button id="btn-cancel-review-edit" type="button"
+                                class="hidden text-xs text-muted hover:text-primary underline cursor-pointer"
+                                data-i18n="cancelEdit">Cancelar edição</button>
+                        </div>
 
-        const validateUploadForm = () => {
-            const hasTitle = dom.inputTitle.value.trim().length > 0;
-            const hasCat = dom.selectCategory.value !== "";
-            const hasImg = newImageBase64 !== '';
-            dom.btnSaveThumb.disabled = !(hasTitle && hasCat && hasImg) || isUploading;
-        };
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="flex flex-col gap-1">
+                                <label for="input-review-name" data-i18n="reviewNameLabel"
+                                    class="text-xs font-medium text-secondary">Nome do cliente</label>
+                                <input type="text" id="input-review-name" class="field-input"
+                                    placeholder="Ex: Lucas Mendes" required>
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <label for="input-review-metric" data-i18n="metricLabel"
+                                    class="text-xs font-medium text-secondary">Resultado (opcional)</label>
+                                <input type="text" id="input-review-metric" class="field-input"
+                                    placeholder="Ex: +4.2% CTR">
+                            </div>
+                        </div>
 
-        const setupEventListeners = () => {
-            if (dom.btnSeeMore) {
-                dom.btnSeeMore.addEventListener('click', () => {
-                    showAllThumbs = true;
-                    renderGallery();
-                });
-            }
+                        <div class="flex flex-col gap-1">
+                            <label for="input-review-channel" data-i18n="reviewChannelLabel"
+                                class="text-xs font-medium text-secondary">Canal / nicho</label>
+                            <input type="text" id="input-review-channel" class="field-input"
+                                placeholder="Ex: Canal de Gaming · 340k inscritos" required>
+                        </div>
 
-            dom.langBtn.addEventListener('click', () => {
-                currentLang = currentLang === 'pt' ? 'en' : 'pt';
-                updateTranslations();
-            });
+                        <div class="flex flex-col gap-1">
+                            <label for="select-review-thumb" data-i18n="reviewThumbLabel"
+                                class="text-xs font-medium text-secondary">Thumbnail marcada na avaliação</label>
+                            <select id="select-review-thumb" class="field-input">
+                                <option value="">Nenhuma thumbnail marcada</option>
+                            </select>
+                            <div id="review-thumb-preview-wrap"
+                                class="hidden mt-2 relative aspect-video rounded-lg overflow-hidden border border-hairline bg-zinc-900">
+                                <img id="review-thumb-preview" src="" alt="Preview da thumbnail marcada"
+                                    class="w-full h-full object-cover">
+                            </div>
+                        </div>
 
-            dom.adminToggleBtn.addEventListener('click', () => toggleModal(true));
-            dom.closeModalBtn.addEventListener('click', () => toggleModal(false));
+                        <div class="flex flex-col gap-1">
+                            <label for="input-review-quote" data-i18n="reviewQuoteLabel"
+                                class="text-xs font-medium text-secondary">Depoimento</label>
+                            <textarea id="input-review-quote" rows="3" class="field-input resize-none"
+                                placeholder="O que o cliente falou sobre o seu trabalho..." required></textarea>
+                        </div>
 
-            dom.formLogin.addEventListener('submit', (e) => {
-                e.preventDefault();
-                if (dom.inputPassword.value === 'admin123') {
-                    isAdmin = true;
-                    toggleModal(true);
-                    renderGallery();
-                    dom.adminToggleBtn.innerHTML = '<i data-lucide="unlock" class="w-4 h-4 text-red-600"></i>';
-                    lucide.createIcons();
-                } else {
-                    dom.loginError.innerText = dict[currentLang].wrongPassword;
-                    dom.loginError.classList.remove('hidden');
-                }
-            });
+                        <button type="submit" id="btn-save-review" class="btn-primary w-full mt-1">
+                            <i data-lucide="check" class="w-4 h-4"></i>
+                            <span id="btn-save-review-label" data-i18n="saveReview">Salvar avaliação</span>
+                        </button>
+                    </form>
 
-            dom.btnLogout.addEventListener('click', () => {
-                isAdmin = false;
-                toggleModal(false);
-                renderGallery();
-                dom.adminToggleBtn.innerHTML = '<i data-lucide="lock" class="w-4 h-4"></i>';
-                lucide.createIcons();
-            });
+                    <!-- Existing Reviews Manager -->
+                    <div class="lg:col-span-6 lg:border-l lg:border-hairline lg:pl-6 flex flex-col">
+                        <div class="text-sm font-semibold text-primary mb-3" data-i18n="existingReviews">Avaliações cadastradas</div>
+                        <ul id="admin-review-list" class="flex flex-col gap-2 max-h-[460px] overflow-y-auto pr-1">
+                            <!-- Injected via JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-            dom.tabUpload.addEventListener('click', () => switchAdminTab('upload'));
-            dom.tabFilters.addEventListener('click', () => switchAdminTab('filters'));
-
-            dom.inputFile.addEventListener('change', (e) => {
-                const file = e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = (event) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        const MAX_WIDTH = 800;
-                        let scaleSize = 1;
-                        if (img.width > MAX_WIDTH) scaleSize = MAX_WIDTH / img.width;
-                        canvas.width = img.width * scaleSize;
-                        canvas.height = img.height * scaleSize;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                        newImageBase64 = canvas.toDataURL('image/webp', 0.6);
-                        dom.imagePreview.src = newImageBase64;
-                        dom.imagePreview.classList.remove('hidden');
-                        dom.imagePlaceholder.classList.add('hidden');
-                        validateUploadForm();
-                    };
-                    img.src = event.target.result;
-                };
-                reader.readAsDataURL(file);
-            });
-
-            dom.inputTitle.addEventListener('input', validateUploadForm);
-            dom.selectCategory.addEventListener('change', validateUploadForm);
-
-            dom.formUpload.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                if (!newImageBase64 || !dom.inputTitle.value || !dom.selectCategory.value) return;
-                isUploading = true;
-                validateUploadForm();
-                const originalBtnContent = dom.btnSaveThumb.innerHTML;
-                dom.btnSaveThumb.innerHTML = `<span>${dict[currentLang].saving}</span>`;
-                try {
-                    const thumbsRef = collection(db, 'artifacts', appId, 'public', 'data', 'thumbnails');
-                    await addDoc(thumbsRef, {
-                        title: dom.inputTitle.value.trim(),
-                        category: dom.selectCategory.value,
-                        image: newImageBase64,
-                        createdAt: Date.now()
-                    });
-                    dom.inputTitle.value = '';
-                    dom.selectCategory.value = '';
-                    newImageBase64 = '';
-                    dom.imagePreview.classList.add('hidden');
-                    dom.imagePlaceholder.classList.remove('hidden');
-                    dom.inputFile.value = '';
-                    toggleModal(false);
-                } catch (err) {
-                    console.error("Error adding thumbnail", err);
-                } finally {
-                    isUploading = false;
-                    dom.btnSaveThumb.innerHTML = originalBtnContent;
-                    validateUploadForm();
-                }
-            });
-
-            dom.formAddCategory.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const catName = dom.inputCategory.value.trim();
-                if (!catName) return;
-                try {
-                    const catRef = collection(db, 'artifacts', appId, 'public', 'data', 'categories');
-                    await addDoc(catRef, { name: catName, createdAt: Date.now() });
-                    dom.inputCategory.value = '';
-                } catch (err) {
-                    console.error("Error adding category", err);
-                }
-            });
-
-            dom.galleryContainer.addEventListener('click', async (e) => {
-                const btn = e.target.closest('.delete-thumb-btn');
-                if (!btn) return;
-                e.stopPropagation();
-                try {
-                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'thumbnails', btn.dataset.id));
-                } catch (err) {
-                    console.error("Error deleting thumbnail", err);
-                }
-            });
-
-            dom.adminCategoryList.addEventListener('click', async (e) => {
-                const btn = e.target.closest('.delete-cat-btn');
-                if (!btn) return;
-                e.stopPropagation();
-                try {
-                    const catId = btn.dataset.id;
-                    const catToDelete = categories.find(c => c.id === catId);
-                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'categories', catId));
-                    if (activeFilter !== 'all' && catToDelete && catToDelete.name === activeFilter) {
-                        activeFilter = 'all';
-                        showAllThumbs = false;
-                        renderFilters();
-                        renderGallery();
-                    }
-                } catch (err) {
-                    console.error("Error deleting category", err);
-                }
-            });
-
-            // Discord Copy Nickname logic
-            const btnCopyDiscord = document.getElementById('btn-copy-discord');
-            const discordTooltip = document.getElementById('discord-tooltip');
-            if (btnCopyDiscord && discordTooltip) {
-                btnCopyDiscord.addEventListener('click', () => {
-                    navigator.clipboard.writeText('peuzadaxx').then(() => {
-                        discordTooltip.classList.remove('opacity-0', 'pointer-events-none');
-                        discordTooltip.classList.add('opacity-100');
-                        setTimeout(() => {
-                            discordTooltip.classList.remove('opacity-100');
-                            discordTooltip.classList.add('opacity-0', 'pointer-events-none');
-                        }, 2000);
-                    }).catch(err => {
-                        console.error('Error copying text: ', err);
-                    });
-                });
-            }
-        };
-
-    </script>
+    <script type="module" src="app.js"></script>
 </body>
+
 </html>
